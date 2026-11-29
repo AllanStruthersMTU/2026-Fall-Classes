@@ -351,9 +351,10 @@ small this max amplification happens when the denominator
 is smallest at $\beta=\sqrt{9-2\epsilon^2} \sim 3$.
 \end{frame}
 
-\begin{frame}[t]{Deriving the Frequency Response \quad $my''+cy'+ky=f_0\cos(\beta t)$}
-Use the preliminary trial $\boxed{a\cos(\beta t)+b\sin(\beta t)}$.
-With $m,c,k>0$, the complementary solution decays, so the trial has no overlap with $y_c$.
+\begin{frame}[t]{Frequency Response: \quad $my''+cy'+ky=f_0\cos(\beta t)$}
+The preliminary trial 
+$\boxed{a\cos(\beta t)+b\sin(\beta t)}$
+has no overlap with $y_c$.
 \[
 \begin{aligned}
  y_p &= a\cos(\beta t)+b\sin(\beta t)\\
@@ -373,7 +374,7 @@ Substitute and collect.
 \vfill
 \end{frame}
 
-\begin{frame}[t]{Deriving the Frequency Response \quad $my''+cy'+ky=f_0\cos(\beta t)$}
+\begin{frame}[t]{Frequency Response: \quad $my''+cy'+ky=f_0\cos(\beta t)$}
 Match coefficients of $\cos(\beta t)$ and $\sin(\beta t)$ in the order $a,b$.
 \[
 \begin{aligned}
@@ -396,20 +397,24 @@ The determinant $(k-m\beta^2)^2+(c\beta)^2$ is positive for $c,\beta>0$.
 \vfill
 \end{frame}
 
-\begin{frame}[t]{Deriving the Frequency Response \quad Steady-State Displacement Amplitude}
-Write $y_p=\rho\cos(\beta t-\phi)$, where $\rho$ is the amplitude and $\phi$ is the phase lag.
-Expanding the cosine gives $a=\rho\cos(\phi)$ and $b=\rho\sin(\phi)$.
-Thus $\rho=\sqrt{a^2+b^2}$.
+\begin{frame}[t]{Frequency Response: \quad Steady-State Amplitude}
+With amplitude $\rho$ and phase lag $\phi$ we have
+$y_p=\rho\cos(\beta t-\phi)$.
+
+
+Expanding gives $a=\rho\cos(\phi)$ and $b=\rho\sin(\phi)$ so
 \[
-\begin{aligned}
- \rho
- &= \sqrt{
+\rho
+ = \sqrt{a^2+b^2} =\sqrt{
  \frac{f_0^2(k-m\beta^2)^2+f_0^2(c\beta)^2}
  {\bigl((k-m\beta^2)^2+(c\beta)^2\bigr)^2}
- }\\[4pt]
- &= \boxed{\frac{f_0}{\sqrt{(k-m\beta^2)^2+(c\beta)^2}}}
-\end{aligned}
+ }
 \]
+Tidying gives 
+\[
+\boxed{\rho = \frac{f_0}{\sqrt{(k-m\beta^2)^2+(c\beta)^2}}}
+\]
+Resonance occurs when the denominator is small.
 \vfill
 \end{frame}
 
