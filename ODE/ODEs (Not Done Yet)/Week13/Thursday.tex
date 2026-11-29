@@ -1,0 +1,58 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\makeatletter
+\def\input@path{{../}}
+\makeatother
+\input{LectureHeader}
+\title{Reduction of Order}
+\lecturelabel{Week 13 Thursday}
+\date{}
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{One solution is known}
+For \(y''+p(t)y'+q(t)y=0\), suppose \(y_1(t)\ne0\) on the interval of interest.
+Use \(y_2=vy_1\). The terms multiplying \(v\) cancel because \(y_1\) solves the equation.
+\[
+ y_1v''+(2y_1'+py_1)v'=0
+ \qquad
+ y_1w'+(2y_1'+py_1)w=0
+ \qquad
+ w=v'
+\]
+\keypoint{Reduction of order} gives a first-order equation for \(w\).
+Find a nonzero \(w\), integrate to get \(v\), and set \(y_2=vy_1\).
+\end{frame}
+
+\begin{frame}{Repeated root}
+For \(y''-4y'+4y=0\), take \(y_1=e^{2t}\).
+\[
+ e^{2t}v''=0
+ \qquad
+ v'=1
+ \qquad
+ v=t
+ \qquad
+ y_2=te^{2t}
+\]
+Thus \(y_c=(c_1+c_2t)e^{2t}\). A constant added to \(v\) only adds a multiple of \(y_1\).
+\end{frame}
+
+\begin{frame}{Variable coefficients}
+For \(y''-(2/t^2)y=0\) on \(t>0\), take \(y_1=t^2\).
+\[
+ t^2w'+4tw=0
+ \qquad
+ w=t^{-4}
+ \qquad
+ v=-1/(3t^3)
+\]
+Rescale \(vy_1=-1/(3t)\) to get \(y_2=1/t\). Then \(y_c=c_1t^2+c_2/t\).
+
+\medskip
+Practice. Find a second solution of \(t^2y''-ty'+y=0\) on \(t>0\), given \(y_1=t\).
+\end{frame}
+
+\end{document}

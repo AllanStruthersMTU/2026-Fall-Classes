@@ -1,0 +1,171 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\makeatletter
+\def\input@path{{../}}
+\makeatother
+\input{LectureHeader}
+\title{Complex and Repeated Roots}
+\lecturelabel{Week 13 Tuesday}
+\date{}
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t]{Review \quad 
+		$\sum_{j=0}^m \alpha_j y^{(j)}(t)=0$}
+Substitute $y=e^{rt}, y'=r e^{rt}, \dots,  y^{(j)}(t)=r^je^{rt}$ into the homogeneous ODE to get
+\[
+\sum_{j=0}^m \alpha_j y^{(j)}(t) =
+ e^{rt}\sum_{j=0}^m \alpha_j r^j=0
+ \qquad\Longrightarrow\qquad
+ \boxed{p(r)=\sum_{j=0}^m \alpha_j r^j=0}
+\]
+Distinct real roots $r$ of the 
+\keypoint{characteristic polynomial} is $p(r)$ 
+give LI solutions $e^{rt}$.
+\vfill
+Real interpretations of 
+complex roots and LI solutions for repeated
+roots follow.
+\vfill
+\end{frame}
+
+\begin{frame}[t]{Complex Roots}
+For real coefficients, complex roots are paired 
+$\alpha\pm i\beta$. The complex exponential 
+solutions
+\[
+\begin{aligned}
+ e^{(\alpha+i\beta)t}
+ &=e^{\alpha t}\bigl(\cos(\beta t)+i\sin(\beta t)\bigr)\\
+ e^{(\alpha-i\beta)t}
+ &=e^{\alpha t}\bigl(\cos(\beta t)-i\sin(\beta t)\bigr)
+\end{aligned}
+\]
+are almost never used! 
+\vfill
+\end{frame}
+
+\begin{frame}[t]{Real Solutions from 
+		$e^{(\alpha \pm i\beta)t}$}
+\begin{itemize}
+	\item The real and imaginary parts are useful real solutions.
+	\item Adding and scaling by $1/2$ gives the real part. 
+	Subtracting
+	and scaling by $1/2i$ give the imaginary part.
+	\[
+	\begin{aligned}
+		\frac{e^{(\alpha+i\beta)t}+e^{(\alpha-i\beta)t}}{2}
+		&=e^{\alpha t}\cos(\beta t)\\
+		\frac{e^{(\alpha+i\beta)t}-e^{(\alpha-i\beta)t}}{2i}
+		&=e^{\alpha t}\sin(\beta t)
+	\end{aligned}
+	\]
+	\item A second-order equation with roots $r=\alpha\pm i\beta$
+	has complementary solution
+	\[
+	\boxed{y_c=e^{\alpha t}\bigl(c_1\cos(\beta t)+c_2\sin(\beta t)\bigr)}
+	\] 
+\end{itemize}
+
+\vfill
+\end{frame}
+
+\begin{frame}{Damped Oscillation \quad $y''+2y'+5y=0$}
+\[
+ p(r)=r^2+2r+5=(r+1)^2+4=0
+ \qquad\Longrightarrow\qquad r=-1\pm2i
+\]
+\[
+\begin{aligned}
+ y(t)&=e^{-t}\bigl(c_1\cos(2t)+c_2\sin(2t)\bigr)\\
+ y'(t)&=-e^{-t}\bigl(c_1\cos(2t)+c_2\sin(2t)\bigr)
+         +e^{-t}\bigl(-2c_1\sin(2t)+2c_2\cos(2t)\bigr)
+\end{aligned}
+\]
+Apply the initial conditions $y(0)=1$ and $y'(0)=1$.
+\[
+\begin{aligned}
+ y(0)&=c_1=1\\
+ y'(0)&=-c_1+2c_2=1
+       \quad\Longrightarrow\quad -1+2c_2=1
+       \quad\Longrightarrow\quad c_2=1
+\end{aligned}
+\]
+\[
+ \boxed{y(t)=e^{-t}\bigl(\cos(2t)+\sin(2t)\bigr)}
+\]
+The factor $e^{-t}$ sets the decay 
+within the envelope $\sin(2t)$ and
+ $\sin(2t)$ have period $\pi$.
+\end{frame}
+
+\begin{frame}[t]{Oscillation with a real root \quad $y'''+y''+9y'+9y=0$}
+\[
+ p(r)=r^3+r^2+9r+9=(r+1)(r^2+9)=0
+ \qquad\Longrightarrow\qquad r=-1,\ \pm3i
+\]
+The real root gives $e^{-t}$. The conjugate pair $0\pm i 3$ has $\alpha=0$ and $\beta=3$
+giving $\cos(3t)$ and $\sin(3t)$.
+\[
+ \boxed{y_c=c_1e^{-t}+c_2\cos(3t)+c_3\sin(3t)}
+\]
+The transient $c_1e^{-t}$ decays to zero.
+The period of the remaining  sinusoid is $2\pi/3$.
+\vfill
+\end{frame}
+
+\begin{frame}[t]{Repeated Roots}
+A root $(r-r_0)^m$ 
+has \keypoint{multiplicity} $m$ .  In this case multiplying by $t$ gives LI solutions. 
+\[
+ r=r_0 \text{ with multiplicity } m
+ \qquad\Longrightarrow\qquad
+ e^{r_0t},\ te^{r_0t},\ \ldots,\ t^{m-1}e^{r_0t}
+\]
+
+For a double root, multiply the exponential by $t$ to get the second solution.
+
+\textbf{Example} $y''-4y'+4y=0$
+\[
+ p(r)=r^2-4r+4=(r-2)^2=0
+ \qquad\Longrightarrow\qquad r=2 \text{ with multiplicity } 2
+\]
+\[
+ \boxed{y_c=c_1e^{2t}+c_2te^{2t}}
+\]
+\vfill
+\end{frame}
+
+\begin{frame}[t]{More Double Roots\quad $y'''-3y'+2y=0$}
+\[
+ p(r)=r^3-3r+2=(r-1)^2(r+2)=0
+\]
+\[
+\begin{aligned}
+ r=1 \text{ with multiplicity } 2 &\quad\Longrightarrow\quad e^t,\ te^t\\
+ r=-2 \text{ with multiplicity } 1 &\quad\Longrightarrow\quad e^{-2t}
+\end{aligned}
+\]
+\[
+ \boxed{y_c=c_1e^t+c_2te^t+c_3e^{-2t}}
+\]
+\vfill
+\end{frame}
+
+\begin{frame}[t]{Summary: Complex and Repeated}
+Try $y=e^{rt}$ in the homogeneous ODE then 
+cancel $e^{rt}$ and solve $p(r)=0$.
+
+\begin{itemize}
+ \item A simple real root $r$ gives $e^{rt}$.
+ \item A conjugate pair $\alpha\pm i\beta$ gives $e^{\alpha t}\cos(\beta t)$ and $e^{\alpha t}\sin(\beta t)$.
+ \item A real root $r$ of multiplicity $m$ gives $e^{rt},\,te^{rt},\,\ldots,\,t^{m-1}e^{rt}$.
+\end{itemize}
+
+Multiply each solution by its own constant and add to get $y_c$.
+\vfill
+\end{frame}
+
+\end{document}

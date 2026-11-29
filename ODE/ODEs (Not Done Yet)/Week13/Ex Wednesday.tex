@@ -1,0 +1,290 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\makeatletter
+\def\input@path{{../}}
+\makeatother
+\input{LectureHeader}
+\title{Linear Scalar ODEs}
+\lecturelabel{Week 13 Monday}
+\date{}
+\begin{document}
+
+\begin{frame}{3\textsuperscript{rd} order ODE \quad $y'''-y''+4y'-4y=-4t-4$}
+\textbf{Homogeneous ODE} $y'''-y''+4y'-4y=0$
+\newline
+Try $y=e^{rt},\quad y'=re^{rt},\quad y''=r^2e^{rt},\quad y'''=r^3e^{rt}$ in the ODE.
+\[
+ r^3e^{rt}-r^2e^{rt}+4re^{rt}-4e^{rt}
+ =e^{rt}(r^3-r^2+4r-4)=e^{rt}(r-1)(r^2+4)=0
+\]
+Roots $r=1,\pm2i$, so $\boxed{y_c=c_1e^t+c_2\cos(2t)+c_3\sin(2t)}$.
+
+\textbf{Nonhomogeneous ODE} $y'''-y''+4y'-4y=-4t-4$
+\newline
+Try $y_p=at+b,\quad y_p'=a,\quad y_p''=0,\quad y_p'''=0$ in the ODE.
+\[
+  0-0+4a-4(at+b)=\boxed{-4at+(4a-4b)=-4t-4}
+\]
+Match coefficients. $-4a=-4$ and $4a-4b=-4$, so $a=1$, $b=2$, and $\boxed{y_p=t+2}$.
+
+\textbf{General solution} $\quad \boxed{y=y_c+y_p}$
+\end{frame}
+
+\begin{frame}{3\textsuperscript{rd} order IVP \quad $y'''-y''+4y'-4y=-4t-4\quad y(0)=4,\;y'(0)=-2,\;y''(0)=1$}
+$y=c_1e^t+c_2\cos(2t)+c_3\sin(2t)+t+2$\newline
+$y'=c_1e^t-2c_2\sin(2t)+2c_3\cos(2t)+1$\newline
+$y''=c_1e^t-4c_2\cos(2t)-4c_3\sin(2t)$
+\[
+\begin{aligned}
+ y(0)&=c_1+c_2+2=4
+ &\quad\phantom{\Longrightarrow}\quad c_1+c_2+0c_3&=2\\
+ y'(0)&=c_1+2c_3+1=-2
+ &\quad\Longrightarrow\quad c_1+0c_2+2c_3&=-3\\
+ y''(0)&=c_1-4c_2=1
+ &\quad\phantom{\Longrightarrow}\quad c_1-4c_2+0c_3&=1
+\end{aligned}
+\]
+\[
+\begin{bmatrix}1&1&0\\1&0&2\\1&-4&0\end{bmatrix}
+\begin{bmatrix}c_1\\c_2\\c_3\end{bmatrix}
+=\begin{bmatrix}2\\-3\\1\end{bmatrix}
+\Longrightarrow
+\left[\begin{array}{rrr|r}1&1&0&2\\1&0&2&-3\\1&-4&0&1\end{array}\right]
+\Longrightarrow
+\left[\begin{array}{rrr|r}1&0&0&9/5\\0&1&0&1/5\\0&0&1&-12/5\end{array}\right]
+\]
+
+\textbf{Solution} \quad $\boxed{y(t)=(9/5)e^t+(1/5)\cos(2t)-(12/5)\sin(2t)+t+2}$
+\end{frame}
+
+\begin{frame}{2\textsuperscript{nd} order ODE \quad $y''+0.2y'+4.01y=2\cos(2t)$}
+\textbf{Homogeneous ODE} $y''+0.2y'+4.01y=0$
+\newline
+Try $y=e^{rt},\quad y'=re^{rt},\quad y''=r^2e^{rt}$ in the ODE.
+\[
+ r^2e^{rt}+0.2re^{rt}+4.01e^{rt}
+ =e^{rt}\bigl((r+0.1)^2+4\bigr)=0
+\]
+Roots $r=-0.1\pm2i$, so $\boxed{y_c=e^{-0.1t}(c_1\cos(2t)+c_2\sin(2t))}$.
+
+\textbf{Nonhomogeneous ODE} $y''+0.2y'+4.01y=2\cos(2t)$
+\newline
+Try $y_p=a\cos(2t)+b\sin(2t)$,
+$y_p'=2b\cos(2t)-2a\sin(2t)$, and $y_p''=\cdots$.
+\[
+ \textcolor{blue}{(0.01a+0.40b)}\cos(2t)
+ +\textcolor{red}{(0.01b-0.40a)}\sin(2t)
+ =\textcolor{blue}{2}\cos(2t)
+ +\textcolor{red}{0}\sin(2t)
+\]
+\[
+ \left[\begin{array}{rr|r}
+ \textcolor{blue}{0.01}&\textcolor{blue}{0.40}&\textcolor{blue}{2}\\
+ \textcolor{red}{-0.40}&\textcolor{red}{0.01}&\textcolor{red}{0}
+ \end{array}\right]
+ \Longrightarrow
+ \left[\begin{array}{rr|r}
+ 1&0&200/1601\\
+ 0&1&8000/1601
+ \end{array}\right]
+ \approx
+ \left[\begin{array}{rr|r}1&0&0.125\\0&1&4.997\end{array}\right]
+\]
+$\boxed{y_p\approx 0.125\cos(2t)+4.997\sin(2t)} \qquad \boxed{y=y_c+y_p}$
+\end{frame}
+
+\begin{frame}{2\textsuperscript{nd} order IVP \quad $y''+0.2y'+4.01y=2\cos(2t)\quad y(0)=0,\;y'(0)=0$}
+$y\approx e^{-0.1t}(c_1\cos(2t)+c_2\sin(2t))+0.125\cos(2t)+4.997\sin(2t)$
+
+$y'\approx e^{-0.1t}((-0.1c_1+2c_2)\cos(2t)+(-2c_1-0.1c_2)\sin(2t))
+ +9.994\cos(2t)-0.250\sin(2t)$
+\[
+\begin{aligned}
+ y(0)&=c_1+0.125=0
+ &\quad\phantom{\Longrightarrow}\quad c_1+0c_2&=-0.125\\
+ y'(0)&=-0.1c_1+2c_2+9.994=0
+ &\quad\Longrightarrow\quad -0.1c_1+2c_2&=-9.994
+\end{aligned}
+\]
+\[
+ \left[\begin{array}{rr|r}1&0&-0.125\\-0.1&2&-9.994\end{array}\right]
+ \approx
+ \left[\begin{array}{rr|r}1&0&-0.125\\0&1&-5.003\end{array}\right]
+\]
+\[
+ \boxed{y(t)\approx 
+ 0.125\cos(2t)+4.997\sin(2t)
+ -e^{-0.1t}(0.125\cos(2t)+5.003\sin(2t))}
+\]
+The forced oscillation persists. The transient decays.
+\end{frame}
+
+\begin{frame}{2\textsuperscript{nd} order ODE \quad $y''+0.02y'+4.0001y=2\cos(2t)$}
+\textbf{Homogeneous ODE} $y''+0.02y'+4.0001y=0$
+\newline
+Try $y=e^{rt},\quad y'=re^{rt},\quad y''=r^2e^{rt}$ in the ODE.
+\[
+ r^2e^{rt}+0.02re^{rt}+4.0001e^{rt}
+ =e^{rt}\bigl((r+0.01)^2+4\bigr)=0
+\]
+Roots $r=-0.01\pm2i$, so $\boxed{y_c=e^{-0.01t}(c_1\cos(2t)+c_2\sin(2t))}$.
+
+\textbf{Nonhomogeneous ODE} $y''+0.02y'+4.0001y=2\cos(2t)$
+\newline
+Try $y_p=a\cos(2t)+b\sin(2t)$,
+$y_p'=2b\cos(2t)-2a\sin(2t)$, and $y_p''=\cdots$.
+\[
+ \textcolor{blue}{(0.0001a+0.04b)}\cos(2t)
+ +\textcolor{red}{(0.0001b-0.04a)}\sin(2t)
+ =\textcolor{blue}{2}\cos(2t)
+ +\textcolor{red}{0}\sin(2t)
+\]
+\[
+ \left[\begin{array}{rr|r}
+ \textcolor{blue}{0.0001}&\textcolor{blue}{0.04}&\textcolor{blue}{2}\\
+ \textcolor{red}{-0.04}&\textcolor{red}{0.0001}&\textcolor{red}{0}
+ \end{array}\right]
+ \Longrightarrow
+ \left[\begin{array}{rr|r}
+ 1&0&20000/160001\\
+ 0&1&8000000/160001
+ \end{array}\right]
+ \approx
+ \left[\begin{array}{rr|r}1&0&0.1250\\0&1&49.9997\end{array}\right]
+\]
+$\boxed{y_p\approx 0.1250\cos(2t)+49.9997\sin(2t)} \qquad \boxed{y=y_c+y_p}$
+\end{frame}
+
+\begin{frame}{2\textsuperscript{nd} order IVP \quad $y''+0.02y'+4.0001y=2\cos(2t)\quad y(0)=0,\;y'(0)=0$}
+$y\approx e^{-0.01t}(c_1\cos(2t)+c_2\sin(2t))+0.1250\cos(2t)+49.9997\sin(2t)$
+
+$y'\approx e^{-0.01t}((-0.01c_1+2c_2)\cos(2t)+(-2c_1-0.01c_2)\sin(2t))
+ +99.9994\cos(2t)-0.2500\sin(2t)$
+\[
+\begin{aligned}
+ y(0)&=c_1+0.1250=0
+ &\quad\phantom{\Longrightarrow}\quad c_1+0c_2&=-0.1250\\
+ y'(0)&=-0.01c_1+2c_2+99.9994=0
+ &\quad\Longrightarrow\quad -0.01c_1+2c_2&=-99.9994
+\end{aligned}
+\]
+\[
+ \left[\begin{array}{rr|r}1&0&-0.1250\\-0.01&2&-99.9994\end{array}\right]
+ \approx
+ \left[\begin{array}{rr|r}1&0&-0.1250\\0&1&-50.0003\end{array}\right]
+\]
+\[
+ \boxed{y(t)\approx 
+ 0.1250\cos(2t)+49.9997\sin(2t)
+ -e^{-0.01t}(0.1250\cos(2t)+50.0003\sin(2t))}
+\]
+The forced oscillation persists. The transient decays.
+\end{frame}
+
+\begin{frame}[t]{Near Resonant Behavior}
+Identical forcing gives very different 
+responses?
+\begin{itemize}
+ \item Transients cancel the initial forced response in both IVPs. 
+ \begin{itemize}
+ 	\item The cancellation fades as the transient decays.
+ 	 \item The forced oscillation builds as the transient decays.
+ 	 \item The forced oscillation is larger when the damping is small.
+ \end{itemize}
+\end{itemize}
+ We want to know how damping and forcing 
+ frequency determine the amplitude. 
+ \vfill
+\end{frame}
+
+\begin{frame}[t]{Mass--Spring ODE \quad $my''+cy'+ky=f_0\cos(\omega t)$}
+With $y(t)$ displacement from equilibrium in meters.
+\begin{itemize}
+ \item $m y''$ is mass times acceleration with mass $m$ in kg.
+ \item $-ky$ is the Hooke's law restoring force 
+ with spring constant $k$ in N/m.
+ \item $-cy'$ is the linear damping force with
+ coefficient $c$ in $\mathrm{N\,s/m}$.
+ \item $f_0\cos(\omega t)$ is a driving 
+ force with amplitude $f_0$ N and frequency $\omega$ rad/s.
+\end{itemize}
+
+\textbf{Homogeneous ODE} $my''+cy'+ky=0$
+
+Substitute $y=e^{rt}$ to get 
+$e^{rt}(mr^2+cr+k)=0$.
+Let $\alpha=c/(2m)$. For $c<2\sqrt{mk}$, the roots are
+\[
+ r=-\alpha\pm i\omega_d
+ \qquad
+ \omega_d=\sqrt{k/m-\alpha^2}
+\]
+So
+ $\boxed{y_c=e^{-\alpha t}\bigl(c_1\cos(\omega_d t)+c_2\sin(\omega_d t)\bigr)}
+$
+decays exponentially like
+$e^{-ct/(2m)}$.
+\end{frame}
+
+\begin{frame}[t]{Mass--Spring ODE \quad $my''+cy'+ky=f_0\cos(\omega t)$}
+Try $y_p=a\cos(\omega t)+b\sin(\omega t)$, 
+$y_p'=\omega b\cos(\omega t)-\omega a\sin(\omega t)$, 
+and $y_p''=-\omega^2y_p$.
+\newline
+Substitute and collect terms.
+\[
+ \textcolor{blue}{((k-m\omega^2)a+c\omega b)}\cos(\omega t)
+ +\textcolor{red}{((k-m\omega^2)b-c\omega a)}\sin(\omega t)
+ =\textcolor{blue}{f_0}\cos(\omega t)+\textcolor{red}{0}\sin(\omega t)
+\]
+With $d=(k-m\omega^2)^2+(c\omega)^2$ we get
+\[
+ \left[\begin{array}{rr|r}
+ \textcolor{blue}{k-m\omega^2}&\textcolor{blue}{c\omega}&\textcolor{blue}{f_0}\\
+ \textcolor{red}{-c\omega}&\textcolor{red}{k-m\omega^2}&\textcolor{red}{0}
+ \end{array}\right]
+ \Longrightarrow
+ \left[\begin{array}{rr|r}
+ 1&0& f_0(k-m\omega^2)/d\\
+ 0&1& f_0c\omega/d
+ \end{array}\right]
+\]
+\[
+ \boxed{y_p=\frac{f_0}{d}\bigl((k-m\omega^2)\cos(\omega t)+c\omega\sin(\omega t)\bigr)}
+\]
+\end{frame}
+
+\begin{frame}[t]{Mass--Spring IVP \quad $y(0)=y_0,\quad y'(0)=v_0$}
+With $\alpha$, $\omega_d$, $a=f_0(k-m\omega^2)/d$, and $b=f_0c\omega/d$ from before.
+
+
+$
+ \boxed{y=e^{-\alpha t}\bigl(c_1\cos(\omega_d t)+c_2\sin(\omega_d t)\bigr)
+   +a\cos(\omega t)+b\sin(\omega t)}
+$
+\[
+\begin{aligned}
+ y(0)&=c_1+a=y_0
+ &\quad\phantom{\Longrightarrow}\quad c_1+0c_2&=y_0-a\\
+ y'(0)&=-\alpha c_1+\omega_d c_2+\omega b=v_0
+ &\quad\Longrightarrow\quad -\alpha c_1+\omega_d c_2&=v_0-\omega b
+\end{aligned}
+\]
+\[
+ \left[\begin{array}{rr|c}
+ 1&0&y_0-a\\
+ -\alpha&\omega_d&v_0-\omega b
+ \end{array}\right]
+ \Longrightarrow
+ \left[\begin{array}{rr|c}
+ 1&0&y_0-a\\
+ 0&1&\bigl(v_0-\omega b+\alpha(y_0-a)\bigr)/\omega_d
+ \end{array}\right]
+\]
+\[
+ \boxed{c_1=y_0-a
+ \qquad
+ c_2=\bigl(v_0-\omega b+\alpha(y_0-a)\bigr)/\omega_d}
+\]
+\end{frame}
+
+\end{document}

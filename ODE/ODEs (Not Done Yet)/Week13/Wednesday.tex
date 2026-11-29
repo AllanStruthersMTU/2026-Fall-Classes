@@ -1,0 +1,370 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\makeatletter
+\def\input@path{{../}}
+\makeatother
+\input{LectureHeader}
+\title{Undetermined Coefficients and Resonance}
+\lecturelabel{Week 13 Wednesday}
+\date{}
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Choosing $y_p$ for $L[y]=a_n y^{(n)}+\cdots+a_1 y'+a_0 y=f(t)$}
+Choose $y_p$ in the same family 
+as $f(t)$ and match coefficients. 
+
+Here $p_d(t)$ indicates a degree $d$ polynomial i.e. $p_d(t)=c_0+c_1t+\cdots+c_dt^d$.
+\[
+\begin{array}{c|c}
+ f(t) & \text{Preliminary $y_p$}\\ \hline
+ p_d(t) & q_d(t)\\
+ e^{at}p_d(t) & e^{at}q_d(t)\\
+ e^{at}\bigl(p_d(t)\cos(\beta t)+r_d(t)\sin(\beta t)\bigr) &
+ e^{at}\bigl(q_d(t)\cos(\beta t)+s_d(t)\sin(\beta t)\bigr)
+\end{array}
+\]
+Multiply $y_p$ by $t^s$ until no terms of $y_p$
+are in $y_c$. For $f = f_1 + f_2$ 
+just add the appropriate particular solutions.
+\end{frame}
+
+\begin{frame}{Example 1 \quad $y''+2y'+5y=10\cos(t)$}
+\[
+ p(r)=r^2+2r+5=0 \longrightarrow r=-1\pm 2i
+ \longrightarrow y_c=e^{-t}\bigl(c_1\cos(2t)+c_2\sin(2t)\bigr)
+\]
+Preliminary trial $\boxed{a\cos(t)+b\sin(t)}$
+has no overlap with $y_c$.
+\[
+\begin{aligned}
+ y_p &= a\cos(t)+b\sin(t)\\
+ y_p' &= -a\sin(t)+b\cos(t)\\
+ y_p'' &= -a\cos(t)-b\sin(t)
+\end{aligned}
+\]
+Substitute and collect.
+\[
+ y_p''+2y_p'+5y_p=(4a+2b)\cos(t)+(4b-2a)\sin(t)=10\cos(t)
+\]
+\end{frame}
+
+\begin{frame}{Example 1 \quad $y''+2y'+5y=10\cos(t)$}
+Match coefficients in the order $a,b$.
+\[
+\begin{aligned}
+ 4a+2b &= 10\\
+ -2a+4b &= 0
+\end{aligned}
+ \longrightarrow
+ \left[\begin{array}{rr|r}4&2&10\\-2&4&0\end{array}\right]
+ \longrightarrow
+ \left[\begin{array}{rr|r}1&0&2\\0&1&1\end{array}\right]
+\]
+Thus $a=2$ and $b=1$.
+\[
+ y=y_c+y_p=e^{-t}\bigl(c_1\cos(2t)+c_2\sin(2t)\bigr)+2\cos(t)+\sin(t)
+\]
+\end{frame}
+
+\begin{frame}{Example 2 \quad $y''-2y'+y=12te^t+6e^t$}
+\[
+ p(r)=(r-1)^2=0 \longrightarrow r=1\ \text{(double root)}
+ \longrightarrow y_c=(c_1+c_2t)e^t
+\]
+Preliminary trial $\boxed{(a_1t+a_0)e^t}$
+overlaps with $y_c$ in both terms. Multiply by $t^2$.
+\[
+\begin{aligned}
+ y_p &= (a_1t^3+a_0t^2)e^t\\
+ y_p' &= \bigl[a_1(t^3+3t^2)+a_0(t^2+2t)\bigr]e^t\\
+ y_p'' &= \bigl[a_1(t^3+6t^2+6t)+a_0(t^2+4t+2)\bigr]e^t
+\end{aligned}
+\]
+Substitute and collect.
+\[
+ y_p''-2y_p'+y_p=(6a_1t+2a_0)e^t=12te^t+6e^t
+\]
+\end{frame}
+
+\begin{frame}{Example 2 \quad $y''-2y'+y=12te^t+6e^t$}
+Match coefficients of $te^t$ and $e^t$ in the order $a_1,a_0$.
+\[
+\begin{aligned}
+ 6a_1 &= 12\\
+ 2a_0 &= 6
+\end{aligned}
+ \longrightarrow
+ \left[\begin{array}{rr|r}6&0&12\\0&2&6\end{array}\right]
+ \longrightarrow
+ \left[\begin{array}{rr|r}1&0&2\\0&1&3\end{array}\right]
+\]
+Thus $a_1=2$, $a_0=3$, and $y_p=(3t^2+2t^3)e^t$.
+\[
+ y=y_c+y_p=(c_1+c_2t+3t^2+2t^3)e^t
+\]
+\end{frame}
+
+\begin{frame}{Example 3 \quad $y''+4y=\cos(2t)+t$}
+\[
+ p(r)=r^2+4=0 \longrightarrow r=\pm 2i
+ \longrightarrow y_c=c_1\cos(2t)+c_2\sin(2t)
+\]
+Preliminary trial $\boxed{a\cos(2t)+b\sin(2t)+d_0+d_1t}$
+overlaps with $y_c$ in the trigonometric terms. Multiply those terms by $t$.
+\[
+\begin{aligned}
+ y_p &= at\cos(2t)+bt\sin(2t)+d_0+d_1t\\
+ y_p' &= (a+2bt)\cos(2t)+(b-2at)\sin(2t)+d_1\\
+ y_p'' &= (4b-4at)\cos(2t)+(-4a-4bt)\sin(2t)
+\end{aligned}
+\]
+Substitute and collect.
+\[
+ y_p''+4y_p=-4a\sin(2t)+4b\cos(2t)+4d_0+4d_1t=\cos(2t)+t
+\]
+\end{frame}
+
+\begin{frame}{Example 3 \quad $y''+4y=\cos(2t)+t$}
+Match coefficients of $\sin(2t)$, $\cos(2t)$, $1$, and $t$ in the order $a,b,d_0,d_1$.
+\[
+\begin{aligned}
+ -4a &= 0\\
+ 4b &= 1\\
+ 4d_0 &= 0\\
+ 4d_1 &= 1
+\end{aligned}
+ \longrightarrow
+ \left[\begin{array}{rrrr|r}
+ -4&0&0&0&0\\
+ 0&4&0&0&1\\
+ 0&0&4&0&0\\
+ 0&0&0&4&1
+ \end{array}\right]
+ \longrightarrow
+ \left[\begin{array}{rrrr|r}
+ 1&0&0&0&0\\
+ 0&1&0&0&1/4\\
+ 0&0&1&0&0\\
+ 0&0&0&1&1/4
+ \end{array}\right]
+\]
+Thus $a=0$, $b=1/4$, $d_0=0$, and $d_1=1/4$.
+\[
+ y=y_c+y_p=c_1\cos(2t)+c_2\sin(2t)+\tfrac14 t\sin(2t)+\tfrac14 t
+\]
+\end{frame}
+
+\begin{frame}{Example 4 \quad $y''+4y=\sin(1.9t)+1$}
+\[
+ p(r)=r^2+4=0 \longrightarrow r=\pm 2i
+ \longrightarrow y_c=c_1\cos(2t)+c_2\sin(2t)
+\]
+Preliminary trial $\boxed{a\cos(1.9t)+b\sin(1.9t)+d_0}$
+has no overlap with $y_c$.
+\[
+\begin{aligned}
+ y_p &= a\cos(1.9t)+b\sin(1.9t)+d_0\\
+ y_p' &= -1.9a\sin(1.9t)+1.9b\cos(1.9t)\\
+ y_p'' &= -3.61a\cos(1.9t)-3.61b\sin(1.9t)
+\end{aligned}
+\]
+Substitute and collect.
+\[
+ y_p''+4y_p=0.39a\cos(1.9t)+0.39b\sin(1.9t)+4d_0=\sin(1.9t)+1
+\]
+\end{frame}
+
+\begin{frame}{Example 4 \quad $y''+4y=\sin(1.9t)+1$}
+Match coefficients of $\cos(1.9t)$, $\sin(1.9t)$, and $1$
+in the order $a,b,d_0$.
+\[
+\begin{aligned}
+ 0.39a &= 0\\
+ 0.39b &= 1\\
+ 4d_0 &= 1
+\end{aligned}
+ \longrightarrow
+ \left[\begin{array}{rrr|r}
+ 0.39&0&0&0\\
+ 0&0.39&0&1\\
+ 0&0&4&1
+ \end{array}\right]
+ \longrightarrow
+ \left[\begin{array}{rrr|r}
+ 1&0&0&0\\
+ 0&1&0&2.56\\
+ 0&0&1&1/4
+ \end{array}\right]
+\]
+Thus $a=0$, $b\approx 2.56$, and $d_0=1/4$.
+\[
+ y=y_c+y_p\approx c_1\cos(2t)+c_2\sin(2t)+2.56\sin(1.9t)+\tfrac14
+\]
+\end{frame}
+
+\begin{frame}{Example 5 \quad $y''+9y=\cos(3.01t)$}
+\[
+ p(r)=r^2+9=0 \longrightarrow r=\pm 3i
+ \longrightarrow y_c=c_1\cos(3t)+c_2\sin(3t)
+\]
+Preliminary trial $\boxed{a\cos(3.01t)+b\sin(3.01t)}$
+has no overlap with $y_c$ because $3.01\ne 3$.
+\[
+\begin{aligned}
+ y_p &= a\cos(3.01t)+b\sin(3.01t)\\
+ y_p' &= -3.01a\sin(3.01t)+3.01b\cos(3.01t)\\
+ y_p'' &= -9.0601a\cos(3.01t)-9.0601b\sin(3.01t)
+\end{aligned}
+\]
+Substitute and collect.
+\[
+ y_p''+9y_p=-0.0601a\cos(3.01t)-0.0601b\sin(3.01t)=\cos(3.01t)
+\]
+\end{frame}
+
+\begin{frame}{Example 5 \quad $y''+9y=\cos(3.01t)$}
+Match coefficients of $\cos(3.01t)$ and $\sin(3.01t)$ in the order $a,b$.
+\[
+\begin{aligned}
+ -0.0601a &= 1\\
+ -0.0601b &= 0
+\end{aligned}
+ \longrightarrow
+ \left[\begin{array}{rr|r}
+ -0.0601&0&1\\
+ 0&-0.0601&0
+ \end{array}\right]
+ \longrightarrow
+ \left[\begin{array}{rr|r}
+ 1&0&-16.64\\
+ 0&1&0
+ \end{array}\right]
+\]
+Thus $a\approx -16.64$ and $b=0$.
+\[
+ y=y_c+y_p\approx c_1\cos(3t)+c_2\sin(3t)-16.64\cos(3.01t)
+\]
+\end{frame}
+
+\begin{frame}{Example 6 \quad $y''+2\epsilon y'+9y=\cos(3t)$}
+With $0<\epsilon<3$ the frequency 
+$\omega=\sqrt{9-\epsilon^2}$ is real and
+\[
+ p(r)=r^2+2\epsilon r+9=0 \longrightarrow r=-\epsilon\pm i\omega
+ \longrightarrow y_c=e^{-\epsilon t}\bigl(c_1\cos(\omega t)+c_2\sin(\omega t)\bigr)
+\]
+Preliminary trial $\boxed{a\cos(3t)+b\sin(3t)}$ 
+has no overlap with $y_c$.
+\[
+\begin{aligned}
+ y_p &= a\cos(3t)+b\sin(3t)\\
+ y_p' &= -3a\sin(3t)+3b\cos(3t)\\
+ y_p'' &= -9a\cos(3t)-9b\sin(3t)
+\end{aligned}
+\]
+Substitute and collect.
+\[
+ y_p''+2\epsilon y_p'+9y_p=-6\epsilon a\sin(3t)+6\epsilon b\cos(3t)=\cos(3t)
+\]
+\end{frame}
+
+\begin{frame}{Example 6 \quad $y''+2\epsilon y'+9y=\cos(3t)$}
+Match coefficients of $\sin(3t)$ and $\cos(3t)$ in the order $a,b$.
+\[
+\begin{aligned}
+ -6\epsilon a &= 0\\
+ 6\epsilon b &= 1
+\end{aligned}
+ \longrightarrow
+ \left[\begin{array}{rr|r}
+ -6\epsilon&0&0\\
+ 0&6\epsilon&1
+ \end{array}\right]
+ \longrightarrow
+ \left[\begin{array}{rr|r}
+ 1&0&0\\
+ 0&1&1/(6\epsilon)
+ \end{array}\right]
+\]
+Thus $a=0$ and $b=1/(6\epsilon)$.
+\[
+ y=y_c+y_p=e^{-\epsilon t}\bigl(c_1\cos(\omega t)+c_2\sin(\omega t)\bigr)
+ +\frac{\sin(3t)}{6\epsilon}
+\]
+\end{frame}
+
+\begin{frame}{Example 7 \quad $y''+2\epsilon y'+9y=\cos(\beta t)$}
+Assume $0<\epsilon<3$ and $\beta>0$. Set $\omega=\sqrt{9-\epsilon^2}$.
+\[
+ p(r)=r^2+2\epsilon r+9=0 \longrightarrow r=-\epsilon\pm i\omega
+ \longrightarrow y_c=e^{-\epsilon t}\bigl(c_1\cos(\omega t)+c_2\sin(\omega t)\bigr)
+\]
+Preliminary trial $\boxed{a\cos(\beta t)+b\sin(\beta t)}$
+has no overlap with $y_c$.
+\[
+\begin{aligned}
+ y_p &= a\cos(\beta t)+b\sin(\beta t)\\
+ y_p' &= -\beta a\sin(\beta t)+\beta b\cos(\beta t)\\
+ y_p'' &= -\beta^2 a\cos(\beta t)-\beta^2 b\sin(\beta t)
+\end{aligned}
+\]
+Substitute and collect.
+\[
+\begin{aligned}
+ y_p''+2\epsilon y_p'+9y_p
+ &= \bigl((9-\beta^2)a+2\epsilon\beta b\bigr)\cos(\beta t)\\
+ &\quad+\bigl(-2\epsilon\beta a+(9-\beta^2)b\bigr)\sin(\beta t)
+ =\cos(\beta t)
+\end{aligned}
+\]
+\end{frame}
+
+\begin{frame}{Example 7 \quad $y''+2\epsilon y'+9y=\cos(\beta t)$}
+Match coefficients of $\cos(\beta t)$ and $\sin(\beta t)$ in the order $a,b$.
+\[
+\begin{aligned}
+ (9-\beta^2)a+2\epsilon\beta b &= 1\\
+ -2\epsilon\beta a+(9-\beta^2)b &= 0
+\end{aligned}
+\]
+\[
+ \left[\begin{array}{rr|r}
+ 9-\beta^2&2\epsilon\beta&1\\
+ -2\epsilon\beta&9-\beta^2&0
+ \end{array}\right]
+ \longrightarrow
+ \left[\begin{array}{rr|c}
+ 1&0&\tfrac{9-\beta^2}{(9-\beta^2)^2+4\epsilon^2\beta^2}\\[4pt]
+ 0&1&\tfrac{2\epsilon\beta}{(9-\beta^2)^2+4\epsilon^2\beta^2}
+ \end{array}\right]
+\]
+\[
+ y=y_c+y_p
+ =y_c+\frac{(9-\beta^2)\cos(\beta t)+2\epsilon\beta\sin(\beta t)}
+ {(9-\beta^2)^2+4\epsilon^2\beta^2}
+\]
+\end{frame}
+
+\begin{frame}{Example 7 \quad Period and Amplitude of $y_p=a\cos(\beta t)+b\sin(\beta t)$}
+	
+The particular solution matches the 
+frequency $\beta$ but is 
+\[
+\sqrt{a^2+b^2}
+ =\frac{1}{\sqrt{(9-\beta^2)^2+4\epsilon^2\beta^2}}
+ \sim
+ \frac{1}{2\epsilon\sqrt{9-\epsilon^2}}
+\]
+times larger than the applied force!  For $\epsilon$ 
+small this max amplification happens when the denominator
+\[
+ (9-\beta^2)^2+4\epsilon^2\beta^2
+ =\bigl(\beta^2-(9-2\epsilon^2)\bigr)^2+4\epsilon^2(9-\epsilon^2)
+\]
+is smallest at $\beta=\sqrt{9-2\epsilon^2} \sim 3$.
+\end{frame}
+
+\end{document}

@@ -1,0 +1,186 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\makeatletter
+\def\input@path{{../}}
+\makeatother
+\input{LectureHeader}
+\title{Linear Scalar ODEs}
+\lecturelabel{Week 13 Monday}
+\date{}
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{3\textsuperscript{rd} order scalar ODE \quad $y'''-2y''-y'+2y=3e^{3t}$}
+\textbf{Homogeneous ODE} $y'''-2y''-y'+2y=0$
+\newline
+Try $y=e^{rt},\quad y'=re^{rt},\quad y''=r^2e^{rt},\quad y'''=r^3e^{rt}$ in the ODE.
+\[
+  r^3e^{rt}-2r^2e^{rt}-re^{rt}+2e^{rt}=e^{rt}(r^3-2r^2-r+2)=e^{rt}(r-2)(r-1)(r+1)=0
+\]
+Three distinct roots $r=2,1,-1$
+so $\boxed{y_c=c_1e^{2t}+c_2e^t+c_3e^{-t}}$.
+
+\textbf{Nonhomogeneous ODE} $y'''-2y''-y'+2y=3e^{3t}$
+\newline
+Try $y_p=ae^{3t},\quad y_p'=3ae^{3t},\quad y_p''=9ae^{3t},\quad y_p'''=27ae^{3t}$ in the ODE.
+\[
+ (27ae^{3t})-2(9ae^{3t})-(3ae^{3t})+2(ae^{3t})
+ =(27a-18a-3a+2a)e^{3t}=\boxed{8ae^{3t}=3e^{3t}}
+\]
+Cancel $e^{3t}$ and solve $8a=3$ to get 
+$\boxed{y_p=3e^{3t}/8}$.
+
+\textbf{General solution} $\quad \boxed{y=y_c+y_p}$
+\end{frame}
+
+\begin{frame}{3\textsuperscript{rd} order scalar IVP \quad $y'''-2y''-y'+2y=3e^{3t}\quad y(0)=4,\;y'(0)=7,\;y''(0)=-5$}
+
+$y=y_c+y_p=(c_1e^{2t}+c_2e^t+c_3e^{-t})+3e^{3t}/8$
+\[
+\begin{aligned}
+ y(0)   &=c_1+c_2+c_3+3/8=4
+ & \quad\phantom{\Longrightarrow}\quad c_1+c_2+c_3&=29/8\\
+ y'(0)  &=2c_1+c_2-c_3+9/8=7
+ & \quad\Longrightarrow\quad 2c_1+c_2-c_3&=47/8\\
+ y''(0) &=4c_1+c_2+c_3+27/8=-5
+ & \quad\phantom{\Longrightarrow}\quad 4c_1+c_2+c_3&=-67/8
+\end{aligned}
+\]
+\[
+\begin{bmatrix}1&1&1\\2&1&-1\\4&1&1\end{bmatrix}
+\begin{bmatrix}c_1\\c_2\\c_3\end{bmatrix}
+=\begin{bmatrix}29/8\\47/8\\-67/8\end{bmatrix}
+\Longrightarrow
+\left[\begin{array}{rrr|r}1&1&1&29/8\\2&1&-1&47/8\\4&1&1&-67/8\end{array}\right]
+\Longrightarrow
+\left[\begin{array}{rrr|r}1&0&0&-4\\0&1&0&43/4\\0&0&1&-25/8\end{array}\right]
+\]
+
+\textbf{Solution} \quad $\boxed{y(t)=-4e^{2t}+(43/4)e^t-(25/8)e^{-t}+3e^{3t}/8}$
+\end{frame}
+
+\begin{frame}{2\textsuperscript{nd} order scalar ODE \quad $y''-y'-2y=20\cos(2t)$}
+\textbf{Homogeneous ODE} $y''-y'-2y=0$
+\newline
+Try $y=e^{rt},\quad y'=re^{rt},\quad y''=r^2e^{rt}$ in the ODE.
+\[
+ r^2e^{rt}-re^{rt}-2e^{rt}
+ =e^{rt}(r^2-r-2)=e^{rt}(r-2)(r+1)=0
+\]
+Two distinct roots $r=2,-1$, so $\boxed{y_c=c_1e^{2t}+c_2e^{-t}}$.
+
+\textbf{Nonhomogeneous ODE} $y''-y'-2y=20\cos(2t)$
+\[
+\begin{aligned}
+ y_p   &= a\cos(2t)+b\sin(2t)\\
+ y_p'  &= 2b\cos(2t)-2a\sin(2t)\\
+ y_p'' &= -4a\cos(2t)-4b\sin(2t)
+\end{aligned}
+\]
+\[
+\begin{aligned}
+ y_p''-y_p'-2y_p
+ &=\textcolor{blue}{(-4a-2b-2a)\cos(2t)}
+   +\textcolor{red}{(-4b+2a-2b)\sin(2t)}\\
+ &=\textcolor{blue}{(-6a-2b)\cos(2t)}
+   +\textcolor{red}{(2a-6b)\sin(2t)}\\
+ &=\textcolor{blue}{20\cos(2t)}+\textcolor{red}{0\sin(2t)}
+\end{aligned}
+\]
+\end{frame}
+
+\begin{frame}[t]{Match coefficients \quad $y''-y'-2y=20\cos(2t)$}
+\[
+ \textcolor{blue}{(-6a-2b)\cos(2t)}
+ +\textcolor{red}{(2a-6b)\sin(2t)}
+ =\textcolor{blue}{20\cos(2t)}+\textcolor{red}{0\sin(2t)}
+\]
+\[
+\begin{aligned}
+ \textcolor{blue}{-6a-2b} &= \textcolor{blue}{20}\\
+ \textcolor{red}{2a-6b} &= \textcolor{red}{0}
+\end{aligned}
+\]
+\[
+\begin{bmatrix}
+ \textcolor{blue}{-6}&\textcolor{blue}{-2}\\
+ \textcolor{red}{2}&\textcolor{red}{-6}
+\end{bmatrix}
+\begin{bmatrix}a\\b\end{bmatrix}
+=\begin{bmatrix}\textcolor{blue}{20}\\\textcolor{red}{0}\end{bmatrix}
+\Longrightarrow
+\left[\begin{array}{rr|r}
+ \textcolor{blue}{-6}&\textcolor{blue}{-2}&\textcolor{blue}{20}\\
+ \textcolor{red}{2}&\textcolor{red}{-6}&\textcolor{red}{0}
+\end{array}\right]
+\Longrightarrow
+\left[\begin{array}{rr|r}1&0&-3\\0&1&-1\end{array}\right]
+\]
+So $a=-3$, $b=-1$ and $\boxed{y_p=-3\cos(2t)-\sin(2t)}$.
+
+\textbf{General solution} \quad $\boxed{y=y_c+y_p}$
+\vfill
+\end{frame}
+
+\begin{frame}[t]{2\textsuperscript{nd} order scalar IVP \quad $y''-y'-2y=20\cos(2t)\quad y(0)=0,\;y'(0)=1$}
+$y=y_c+y_p=c_1e^{2t}+c_2e^{-t}-3\cos(2t)-\sin(2t)$
+\newline
+$y'=2c_1e^{2t}-c_2e^{-t}+6\sin(2t)-2\cos(2t)$
+\[
+\begin{aligned}
+ y(0)&=c_1+c_2-3=0
+ &\quad\Longrightarrow\quad c_1+c_2&=3\\
+ y'(0)&=2c_1-c_2-2=1
+ &\quad\Longrightarrow\quad 2c_1-c_2&=3
+\end{aligned}
+\]
+\[
+\begin{bmatrix}1&1\\2&-1\end{bmatrix}
+\begin{bmatrix}c_1\\c_2\end{bmatrix}
+=\begin{bmatrix}3\\3\end{bmatrix}
+\Longrightarrow
+\left[\begin{array}{rr|r}1&1&3\\2&-1&3\end{array}\right]
+\Longrightarrow
+\left[\begin{array}{rr|r}1&0&2\\0&1&1\end{array}\right]
+\]
+
+\textbf{Solution} \quad $\boxed{y(t)=2e^{2t}+e^{-t}-3\cos(2t)-\sin(2t)}$
+\vfill
+\end{frame}
+
+\begin{frame}[t]{Summary \quad 
+	$\sum_{j=0}^m \alpha_j y^{(j)}(t) = f(t)$
+	}
+\textbf{Complementary solution}
+\begin{itemize}
+ \item Substitute $y=e^{rt}$ into the homogeneous ODE. Then $y^{(j)}(t)=r^je^{rt}$.
+ \item Cancel $e^{rt}$ to get the \keypoint{characteristic polynomial}
+ $\boxed{p(r)=\sum_{j=0}^m \alpha_j r^j=0}$.
+ \item Each distinct real root $r$ gives a LI solution $e^{rt}$ in the complementary solution
+ $y_c$.
+ \item We need to work out what to do with repeated and complex conjugate roots.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Summary \quad 
+		$\sum_{j=0}^m \alpha_j y^{(j)}(t) = f(t)$
+	}
+	
+	\textbf{Particular solution} Choose a trial $y_p$ from the forcing $f(t)$.
+	\[
+	\begin{array}{c|c}
+		\text{Forcing term} & \text{Trial } y_p\\ \hline
+		e^{kt} & ae^{kt}\\
+		\cos(\omega t) \text{ or } \sin(\omega t) & a\cos(\omega t)+b\sin(\omega t)\\
+		\text{Polynomial of degree }m& a_0+a_1t+\cdots+a_mt^m
+	\end{array}
+	\]
+	Substitute $y_p,y_p',\dots$ into the ODE and match coefficients.
+	\vfill
+	Pieces of the guess $y_p$ in $y_c$ vanish when plugged into the ODE! We need a procedure
+	for $y_p$ overlapping $y_c$.
+\end{frame}
+
+\end{document}
