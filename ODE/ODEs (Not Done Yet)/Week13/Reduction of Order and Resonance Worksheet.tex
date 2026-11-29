@@ -1,0 +1,60 @@
+\documentclass[12pt,letterpaper]{article}
+\input{WorksheetHeader.tex}
+\newcommand{\WorkBox}[1]{\boxed{\rule[-0.15in]{0pt}{0.45in}\makebox[#1]{}}}
+
+\begin{document}
+\WorksheetHeading{Reduction of Order and Resonance}
+
+\textbf{Reduction of order.} For $y''-\dfrac{6}{t^2}y=0$ on $t>0$, a known solution is $y_1=t^3$.
+
+\begin{enumerate}
+  \item Set $y=uy_1$. Compute $y'$ and $y''$.
+  \par $y'=\WorkBox{4.4in}$
+  \par $y''=\WorkBox{4.4in}$
+
+  \item Substitute into the ODE. Show which terms cancel, then set $w=u'$.
+  \par Equation for $w$ \quad $\WorkBox{4.4in}$
+  \vfill
+
+  \item Solve for $w$ and integrate to find $u$. Keep both constants.
+  \par $w(t)=\WorkBox{4.4in}$
+  \par $u(t)=\WorkBox{4.4in}$
+  \vfill
+
+  \item Write a second solution $y_2$ and the general solution $y_c$.
+  \par $y_2(t)=\WorkBox{4.4in}$
+  \par $y_c(t)=\WorkBox{4.4in}$
+\end{enumerate}
+\vfill
+
+\newpage
+\textbf{Resonance.} Consider the driven oscillator
+\[
+ y''+y'+4y=2\cos(\beta t)
+\]
+Here $\beta$ is the forcing angular frequency. For $my''+cy'+ky=f_0\cos(\beta t)$, the steady-state displacement amplitude is
+\[
+ \frac{f_0}{\sqrt{(k-m\beta^2)^2+(c\beta)^2}}
+\]
+
+\begin{enumerate}
+  \item Substitute the numerical values of $m$, $c$, $k$, and $f_0$ into the amplitude formula.
+  \par Amplitude \quad $\WorkBox{4.4in}$
+  \vfill
+
+  \item Compute the denominator and the amplitude for each forcing frequency. Round amplitudes to two decimal places.
+  \[
+  \begin{array}{c@{\qquad}c@{\qquad}c}
+    \beta & \text{Denominator} & \text{Amplitude}\\[3pt]
+    1 & \WorkBox{1.35in} & \WorkBox{1.35in}\\[3pt]
+    2 & \WorkBox{1.35in} & \WorkBox{1.35in}\\[3pt]
+    3 & \WorkBox{1.35in} & \WorkBox{1.35in}
+  \end{array}
+  \]
+  \vfill
+
+  \item Which of these three frequencies gives the largest response? Give the frequency and its amplitude.
+  \par $\beta=\WorkBox{1.35in}\qquad \text{Amplitude}=\WorkBox{1.35in}$
+\end{enumerate}
+\vfill
+\end{document}

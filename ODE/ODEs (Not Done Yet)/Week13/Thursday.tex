@@ -3,7 +3,7 @@
 \def\input@path{{../}}
 \makeatother
 \input{LectureHeader}
-\title{Reduction of Order}
+\title{Reduction of Order and Resonance}
 \lecturelabel{Week 13 Thursday}
 \date{}
 \begin{document}
@@ -12,47 +12,405 @@
   \titlepage
 \end{frame}
 
-\begin{frame}{One solution is known}
-For \(y''+p(t)y'+q(t)y=0\), suppose \(y_1(t)\ne0\) on the interval of interest.
-Use \(y_2=vy_1\). The terms multiplying \(v\) cancel because \(y_1\) solves the equation.
+\begin{frame}{Reduction of Order for $y''+p(t)y'+q(t)y=0$}
+If $y_1''+p(t)y_1'+q(t)y_1=0$ then 
 \[
- y_1v''+(2y_1'+py_1)v'=0
- \qquad
- y_1w'+(2y_1'+py_1)w=0
- \qquad
- w=v'
+\begin{aligned}
+ y_2   &= \textcolor{red}{uy_1}\\
+ y_2'  &= u'y_1+\textcolor{red}{uy_1'}\\
+ y_2'' &= u''y_1+2u'y_1'+\textcolor{red}{uy_1''}
+\end{aligned}
 \]
-\keypoint{Reduction of order} gives a first-order equation for \(w\).
-Find a nonzero \(w\), integrate to get \(v\), and set \(y_2=vy_1\).
+The ODE is
+\[
+ y_1u''+\bigl(2y_1'+p(t)y_1\bigr)u'
+ +\underbrace{\textcolor{red}{uy_1''}
+ +p(t)\textcolor{red}{uy_1'}+q(t)\textcolor{red}{uy_1}}_{0}=0
+\]
+This \keypoint{reduction of order} gives the
+first order ODE for $w=u'$
+\[
+ y_1w'+\bigl(2y_1'+p(t)y_1\bigr)w=0
+\]
+Find a nontrivial solution $w$, 
+integrate to find $u$, and set $y_2=uy_1$.
 \end{frame}
 
-\begin{frame}{Repeated root}
-For \(y''-4y'+4y=0\), take \(y_1=e^{2t}\).
+\begin{frame}[t]{Reduction of Order for a Repeated Root \quad $y''-4y'+4y=0$}
+Take $y_1=e^{2t}$. Set $y=uy_1$.
 \[
- e^{2t}v''=0
- \qquad
- v'=1
- \qquad
- v=t
- \qquad
- y_2=te^{2t}
+\begin{aligned}
+ y' &= e^{2t}u'+\textcolor{red}{2e^{2t}u}\\
+ y'' &= e^{2t}u''+4e^{2t}u'+\textcolor{red}{4e^{2t}u}
+\end{aligned}
 \]
-Thus \(y_c=(c_1+c_2t)e^{2t}\). A constant added to \(v\) only adds a multiple of \(y_1\).
+Substitute into the ODE and set $w=u'$.
+\[
+ e^{2t}w'+(4e^{2t}-4e^{2t})w
+ +\underbrace{\textcolor{red}{4e^{2t}u-8e^{2t}u+4e^{2t}u}}_{=0}=0
+ \quad\Longrightarrow\quad w'=0
+\]
+Solve $w'=0$ and integrate $u'=w$.
+\[
+ w=c_2
+ \quad\longrightarrow\quad
+ u=\int c_2\,dt=c_1+c_2t
+ \quad\longrightarrow\quad
+ y_c=(c_1+c_2t)e^{2t}
+\]
+\vfill
 \end{frame}
 
-\begin{frame}{Variable coefficients}
-For \(y''-(2/t^2)y=0\) on \(t>0\), take \(y_1=t^2\).
+\begin{frame}[t]{Reduction of Order with Variable Coefficients \quad $y''-\frac{2}{t^2}y=0$}
+Check $y_1=t^2$ solves the ODE.
 \[
- t^2w'+4tw=0
- \qquad
- w=t^{-4}
- \qquad
- v=-1/(3t^3)
+ y_1''-\frac{2}{t^2}y_1=2-\frac{2}{t^2}t^2=2-2=0.
 \]
-Rescale \(vy_1=-1/(3t)\) to get \(y_2=1/t\). Then \(y_c=c_1t^2+c_2/t\).
+Set $y=uy_1$.
+\[
+\begin{aligned}
+ y' &= t^2u'+\textcolor{red}{2tu}\\
+ y'' &= t^2u''+4tu'+\textcolor{red}{2u}
+\end{aligned}
+\]
+Substitute into the ODE and set $w=u'$.
+\[
+ t^2w'+4tw+\underbrace{\textcolor{red}{2u-2u}}_{=0}=0
+ \quad\Longrightarrow\quad w'+\frac{4}{t}w=0
+\]
+\vfill
+\end{frame}
+
+\begin{frame}[t]{Reduction of Order \quad $y''-\frac{2}{t^2}y=0 \;\rightarrow\; w'+\frac{4}{t}w=0$}
+	\begin{itemize}
+		\item Solve the reduced ODE $w'+\frac{4}{t}w=0$
+		$
+			\int \frac{dw}{w}=\int -\frac{4}{t}\,dt
+			\quad\longrightarrow\quad \ln|w|=-4\ln|t|+c
+			\quad\longrightarrow\quad w=\frac{k}{t^4}
+			$
+
+\item Integrate to compute
+$
+ u = \int w\,dt=\int \frac{k}{t^4}\,dt=c_1-\frac{k}{3t^3}
+$
+
+\item Assemble the solution
+$
+	y_c = uy_1=c_1t^2-\frac{k}{3t}
+$
+\end{itemize} With $c_2=-k/3$ we have 
+$\boxed{y_c =c_1t^2+\frac{c_2}{t}}$
+\vfill
+\end{frame}
+\begin{frame}[t]{Resonance: Amplification of Oscillatory Motion at Particular Frequencies}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{itemize}
+  \item \textbf{Mechanical vibration.} Motion in driven mass--spring systems.
+  \item \textbf{Quartz oscillators.} Stable frequency references for clocks.
+  \item \textbf{Tidal basins.} Amplified tides in the Bay of Fundy.
+  \item \textbf{Acoustic modes.} Resonant air columns and soundboards.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{itemize}
+  \item \textbf{Radio tuning.} RLC circuits select narrow frequency bands.
+  \item \textbf{Laser cavities.} Mirrors reinforce selected optical modes.
+  \item \textbf{Orbital resonance.} Gravitational coupling at simple period ratios.
+  \item \textbf{Magnetic resonance.} Radio waves drive nuclear spin transitions.
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+{\footnotesize Source: \href{https://en.wikipedia.org/wiki/Resonance}{Wikipedia, Resonance}.}
+\end{frame}
+
+\begin{frame}{Resonance: Response of a Driven Mass--Spring System}
+\[
+ my''+cy'+ky=f_0\cos(\beta t)
+\]
+Here $y$ is displacement, $m$ is mass, $c>0$ is the damping coefficient, and $k$ is the spring constant. The forcing has amplitude $f_0>0$ and angular frequency $\beta>0$.
 
 \medskip
-Practice. Find a second solution of \(t^2y''-ty'+y=0\) on \(t>0\), given \(y_1=t\).
+\textbf{Steady-state displacement amplitude}
+\[
+ \boxed{\frac{f_0}{\sqrt{(k-m\beta^2)^2+(c\beta)^2}}}
+\]
+Small forcing produces large responses when the denominator is small.
+\end{frame}
+
+\begin{frame}{Example 4 \quad $y''+4y=\sin(1.9t)+1$}
+\[
+ p(r)=r^2+4=0 \longrightarrow r=\pm 2i
+ \longrightarrow y_c=c_1\cos(2t)+c_2\sin(2t)
+\]
+Preliminary trial $\boxed{a\cos(1.9t)+b\sin(1.9t)+d_0}$
+has no overlap with $y_c$.
+\[
+\begin{aligned}
+ y_p &= a\cos(1.9t)+b\sin(1.9t)+d_0\\
+ y_p' &= -1.9a\sin(1.9t)+1.9b\cos(1.9t)\\
+ y_p'' &= -3.61a\cos(1.9t)-3.61b\sin(1.9t)
+\end{aligned}
+\]
+Substitute and collect.
+\[
+ y_p''+4y_p=0.39a\cos(1.9t)+0.39b\sin(1.9t)+4d_0=\sin(1.9t)+1
+\]
+\end{frame}
+
+\begin{frame}{Example 4 \quad $y''+4y=\sin(1.9t)+1$}
+Match coefficients of $\cos(1.9t)$, $\sin(1.9t)$, and $1$
+in the order $a,b,d_0$.
+\[
+\begin{aligned}
+ 0.39a &= 0\\
+ 0.39b &= 1\\
+ 4d_0 &= 1
+\end{aligned}
+ \longrightarrow
+ \left[\begin{array}{rrr|r}
+ 0.39&0&0&0\\
+ 0&0.39&0&1\\
+ 0&0&4&1
+ \end{array}\right]
+ \longrightarrow
+ \left[\begin{array}{rrr|r}
+ 1&0&0&0\\
+ 0&1&0&2.56\\
+ 0&0&1&1/4
+ \end{array}\right]
+\]
+Thus $a=0$, $b\approx 2.56$, and $d_0=1/4$.
+\[
+ y=y_c+y_p\approx c_1\cos(2t)+c_2\sin(2t)+2.56\sin(1.9t)+\tfrac14
+\]
+\end{frame}
+
+\begin{frame}{Example 5 \quad $y''+9y=\cos(3.01t)$}
+\[
+ p(r)=r^2+9=0 \longrightarrow r=\pm 3i
+ \longrightarrow y_c=c_1\cos(3t)+c_2\sin(3t)
+\]
+Preliminary trial $\boxed{a\cos(3.01t)+b\sin(3.01t)}$
+has no overlap with $y_c$ because $3.01\ne 3$.
+\[
+\begin{aligned}
+ y_p &= a\cos(3.01t)+b\sin(3.01t)\\
+ y_p' &= -3.01a\sin(3.01t)+3.01b\cos(3.01t)\\
+ y_p'' &= -9.0601a\cos(3.01t)-9.0601b\sin(3.01t)
+\end{aligned}
+\]
+Substitute and collect.
+\[
+ y_p''+9y_p=-0.0601a\cos(3.01t)-0.0601b\sin(3.01t)=\cos(3.01t)
+\]
+\end{frame}
+
+\begin{frame}{Example 5 \quad $y''+9y=\cos(3.01t)$}
+Match coefficients of $\cos(3.01t)$ and $\sin(3.01t)$ in the order $a,b$.
+\[
+\begin{aligned}
+ -0.0601a &= 1\\
+ -0.0601b &= 0
+\end{aligned}
+ \longrightarrow
+ \left[\begin{array}{rr|r}
+ -0.0601&0&1\\
+ 0&-0.0601&0
+ \end{array}\right]
+ \longrightarrow
+ \left[\begin{array}{rr|r}
+ 1&0&-16.64\\
+ 0&1&0
+ \end{array}\right]
+\]
+Thus $a\approx -16.64$ and $b=0$.
+\[
+ y=y_c+y_p\approx c_1\cos(3t)+c_2\sin(3t)-16.64\cos(3.01t)
+\]
+\end{frame}
+
+\begin{frame}{Example 6 \quad $y''+2\epsilon y'+9y=\cos(3t)$}
+With $0<\epsilon<3$ the frequency 
+$\omega=\sqrt{9-\epsilon^2}$ is real and
+\[
+ p(r)=r^2+2\epsilon r+9=0 \longrightarrow r=-\epsilon\pm i\omega
+ \longrightarrow y_c=e^{-\epsilon t}\bigl(c_1\cos(\omega t)+c_2\sin(\omega t)\bigr)
+\]
+Preliminary trial $\boxed{a\cos(3t)+b\sin(3t)}$ 
+has no overlap with $y_c$.
+\[
+\begin{aligned}
+ y_p &= a\cos(3t)+b\sin(3t)\\
+ y_p' &= -3a\sin(3t)+3b\cos(3t)\\
+ y_p'' &= -9a\cos(3t)-9b\sin(3t)
+\end{aligned}
+\]
+Substitute and collect.
+\[
+ y_p''+2\epsilon y_p'+9y_p=-6\epsilon a\sin(3t)+6\epsilon b\cos(3t)=\cos(3t)
+\]
+\end{frame}
+
+\begin{frame}{Example 6 \quad $y''+2\epsilon y'+9y=\cos(3t)$}
+Match coefficients of $\sin(3t)$ and $\cos(3t)$ in the order $a,b$.
+\[
+\begin{aligned}
+ -6\epsilon a &= 0\\
+ 6\epsilon b &= 1
+\end{aligned}
+ \longrightarrow
+ \left[\begin{array}{rr|r}
+ -6\epsilon&0&0\\
+ 0&6\epsilon&1
+ \end{array}\right]
+ \longrightarrow
+ \left[\begin{array}{rr|r}
+ 1&0&0\\
+ 0&1&1/(6\epsilon)
+ \end{array}\right]
+\]
+Thus $a=0$ and $b=1/(6\epsilon)$.
+\[
+ y=y_c+y_p=e^{-\epsilon t}\bigl(c_1\cos(\omega t)+c_2\sin(\omega t)\bigr)
+ +\frac{\sin(3t)}{6\epsilon}
+\]
+\end{frame}
+
+\begin{frame}{Example 7 \quad $y''+2\epsilon y'+9y=\cos(\beta t)$}
+Assume $0<\epsilon<3$ and $\beta>0$. Set $\omega=\sqrt{9-\epsilon^2}$.
+\[
+ p(r)=r^2+2\epsilon r+9=0 \longrightarrow r=-\epsilon\pm i\omega
+ \longrightarrow y_c=e^{-\epsilon t}\bigl(c_1\cos(\omega t)+c_2\sin(\omega t)\bigr)
+\]
+Preliminary trial $\boxed{a\cos(\beta t)+b\sin(\beta t)}$
+has no overlap with $y_c$.
+\[
+\begin{aligned}
+ y_p &= a\cos(\beta t)+b\sin(\beta t)\\
+ y_p' &= -\beta a\sin(\beta t)+\beta b\cos(\beta t)\\
+ y_p'' &= -\beta^2 a\cos(\beta t)-\beta^2 b\sin(\beta t)
+\end{aligned}
+\]
+Substitute and collect.
+\[
+\begin{aligned}
+ y_p''+2\epsilon y_p'+9y_p
+ &= \bigl((9-\beta^2)a+2\epsilon\beta b\bigr)\cos(\beta t)\\
+ &\quad+\bigl(-2\epsilon\beta a+(9-\beta^2)b\bigr)\sin(\beta t)
+ =\cos(\beta t)
+\end{aligned}
+\]
+\end{frame}
+
+\begin{frame}{Example 7 \quad $y''+2\epsilon y'+9y=\cos(\beta t)$}
+Match coefficients of $\cos(\beta t)$ and $\sin(\beta t)$ in the order $a,b$.
+\[
+\begin{aligned}
+ (9-\beta^2)a+2\epsilon\beta b &= 1\\
+ -2\epsilon\beta a+(9-\beta^2)b &= 0
+\end{aligned}
+\]
+\[
+ \left[\begin{array}{rr|r}
+ 9-\beta^2&2\epsilon\beta&1\\
+ -2\epsilon\beta&9-\beta^2&0
+ \end{array}\right]
+ \longrightarrow
+ \left[\begin{array}{rr|c}
+ 1&0&\tfrac{9-\beta^2}{(9-\beta^2)^2+4\epsilon^2\beta^2}\\[4pt]
+ 0&1&\tfrac{2\epsilon\beta}{(9-\beta^2)^2+4\epsilon^2\beta^2}
+ \end{array}\right]
+\]
+\[
+ y=y_c+y_p
+ =y_c+\frac{(9-\beta^2)\cos(\beta t)+2\epsilon\beta\sin(\beta t)}
+ {(9-\beta^2)^2+4\epsilon^2\beta^2}
+\]
+\end{frame}
+
+\begin{frame}{Example 7 \quad Period and Amplitude of $y_p=a\cos(\beta t)+b\sin(\beta t)$}
+	
+The particular solution matches the 
+frequency $\beta$ but is 
+\[
+\sqrt{a^2+b^2}
+ =\frac{1}{\sqrt{(9-\beta^2)^2+4\epsilon^2\beta^2}}
+ \sim
+ \frac{1}{2\epsilon\sqrt{9-\epsilon^2}}
+\]
+times larger than the applied force!  For $\epsilon$ 
+small this max amplification happens when the denominator
+\[
+ (9-\beta^2)^2+4\epsilon^2\beta^2
+ =\bigl(\beta^2-(9-2\epsilon^2)\bigr)^2+4\epsilon^2(9-\epsilon^2)
+\]
+is smallest at $\beta=\sqrt{9-2\epsilon^2} \sim 3$.
+\end{frame}
+
+\begin{frame}[t]{Deriving the Frequency Response \quad $my''+cy'+ky=f_0\cos(\beta t)$}
+Use the preliminary trial $\boxed{a\cos(\beta t)+b\sin(\beta t)}$.
+With $m,c,k>0$, the complementary solution decays, so the trial has no overlap with $y_c$.
+\[
+\begin{aligned}
+ y_p &= a\cos(\beta t)+b\sin(\beta t)\\
+ y_p' &= -\beta a\sin(\beta t)+\beta b\cos(\beta t)\\
+ y_p'' &= -\beta^2a\cos(\beta t)-\beta^2b\sin(\beta t)
+\end{aligned}
+\]
+Substitute and collect.
+\[
+\begin{aligned}
+ my_p''+cy_p'+ky_p
+ &= \bigl((k-m\beta^2)a+c\beta b\bigr)\cos(\beta t)\\
+ &\quad+\bigl(-c\beta a+(k-m\beta^2)b\bigr)\sin(\beta t)
+ = f_0\cos(\beta t)
+\end{aligned}
+\]
+\vfill
+\end{frame}
+
+\begin{frame}[t]{Deriving the Frequency Response \quad $my''+cy'+ky=f_0\cos(\beta t)$}
+Match coefficients of $\cos(\beta t)$ and $\sin(\beta t)$ in the order $a,b$.
+\[
+\begin{aligned}
+ (k-m\beta^2)a+c\beta b &= f_0\\
+ -c\beta a+(k-m\beta^2)b &= 0
+\end{aligned}
+\]
+\[
+ \left[\begin{array}{rr|r}
+ k-m\beta^2&c\beta&f_0\\
+ -c\beta&k-m\beta^2&0
+ \end{array}\right]
+ \longrightarrow
+ \left[\begin{array}{rr|c}
+ 1&0&\dfrac{f_0(k-m\beta^2)}{(k-m\beta^2)^2+(c\beta)^2}\\[8pt]
+ 0&1&\dfrac{f_0c\beta}{(k-m\beta^2)^2+(c\beta)^2}
+ \end{array}\right]
+\]
+The determinant $(k-m\beta^2)^2+(c\beta)^2$ is positive for $c,\beta>0$.
+\vfill
+\end{frame}
+
+\begin{frame}[t]{Deriving the Frequency Response \quad Steady-State Displacement Amplitude}
+Write $y_p=\rho\cos(\beta t-\phi)$, where $\rho$ is the amplitude and $\phi$ is the phase lag.
+Expanding the cosine gives $a=\rho\cos(\phi)$ and $b=\rho\sin(\phi)$.
+Thus $\rho=\sqrt{a^2+b^2}$.
+\[
+\begin{aligned}
+ \rho
+ &= \sqrt{
+ \frac{f_0^2(k-m\beta^2)^2+f_0^2(c\beta)^2}
+ {\bigl((k-m\beta^2)^2+(c\beta)^2\bigr)^2}
+ }\\[4pt]
+ &= \boxed{\frac{f_0}{\sqrt{(k-m\beta^2)^2+(c\beta)^2}}}
+\end{aligned}
+\]
+\vfill
 \end{frame}
 
 \end{document}
