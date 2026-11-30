@@ -1,0 +1,218 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\makeatletter
+\def\input@path{{Week 11/}}
+\makeatother
+\usepackage{beamerthemeMTU}
+\usepackage{amsmath,amssymb}
+\course{MA4535 --- Nonlinear Dynamics \& Chaos}
+\author{Allan Struthers}
+\institute{Math Sciences}
+\title{Devaney Chaos}
+\date{}
+\lecturenum{12}
+
+\begin{document}
+\begin{frame}{Devaney chaos for a continuous flow}
+Let $\Phi:\mathbb R\times\mathbb R^n\to\mathbb R^n$ be a jointly continuous
+flow, and write $\Phi_t(x)=\Phi(t,x)$. For all $s,t\in\mathbb R$,
+\[
+ \Phi_0(x)=x
+ \qquad
+ \Phi_{t+s}(x)=\Phi_t\bigl(\Phi_s(x)\bigr)
+\]
+
+We test for chaos on a nonempty invariant set $X\subseteq\mathbb R^n$.
+Invariance means $\Phi_t(X)=X$ for every $t\in\mathbb R$.
+We may take $X=\mathbb R^n$.
+
+\medskip
+The flow is \textbf{Devaney chaotic} on $X$ if it is topologically
+transitive on $X$, its periodic points are dense in $X$, and it has
+sensitive dependence on initial conditions on $X$.
+\end{frame}
+
+\begin{frame}{Topological transitivity}
+For every pair of nonempty sets $U,V$ open in $X$, there exists a real
+time $t>0$ such that
+\[
+ \Phi_t(U)\cap V\neq\varnothing
+\]
+Equivalently, for every such pair $U,V$, there exist $x\in U$ and
+$t>0$ with $\Phi_t(x)\in V$.
+
+\medskip
+Choose $U$ and $V$ first. The starting point $x$ and travel time $t$ may
+depend on both regions.
+\end{frame}
+
+\begin{frame}{What does open in $X$ mean?}
+Let $X\subseteq\mathbb R^n$. A set $U\subseteq X$ is \textbf{open in $X$}
+if for each $x\in U$ there is an $\varepsilon>0$ such that
+\[
+ B_\varepsilon(x)\cap X\subseteq U,
+ \qquad B_\varepsilon(x)=\{z\in\mathbb R^n:\|z-x\|<\varepsilon\}
+\]
+
+Equivalently, $U=X\cap O$ for some open set $O\subseteq\mathbb R^n$.
+
+\medskip
+\textbf{Check on $X=[0,1]$.}
+\begin{itemize}
+  \item $[0,1/2)$ is open in $X$ since it equals $X\cap(-1,1/2)$.
+  At $x=0$, a ball of radius $1/4$ intersects $X$ in $[0,1/4)$.
+  \item $[0,1/2]$ fails the ball test at $x=1/2$. For every
+  $\varepsilon>0$, the point $1/2+\min(\varepsilon/2,1/4)$ lies in
+  $B_\varepsilon(1/2)\cap X$ and outside $[0,1/2]$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Dense periodic points}
+A point $p\in X$ is periodic if $\Phi_T(p)=p$ for some real $T>0$.
+The flow law gives $\Phi_{t+T}(p)=\Phi_t(p)$ for every $t$.
+Equilibria satisfy the return condition for every $T>0$.
+
+\medskip
+The periodic points are dense in $X$ if every nonempty open set in $X$
+contains a periodic point. With the Euclidean norm, this means
+\[
+ \forall x\in X\ \forall\varepsilon>0\ \exists p\in X\ \exists T>0
+ \qquad \|x-p\|<\varepsilon\quad\text{and}\quad\Phi_T(p)=p
+\]
+\end{frame}
+
+\begin{frame}{Sensitive dependence on initial conditions}
+There is a fixed separation $\delta>0$ such that for every $x\in X$
+and every $\varepsilon>0$, there are $z\in X$ and $t>0$ with
+\[
+ \|x-z\|<\varepsilon
+ \qquad\text{and}\qquad
+ \|\Phi_t(x)-\Phi_t(z)\|>\delta
+\]
+The two trajectories are compared at the same time $t$. The separation
+$\delta$ is the same for every starting point.
+\end{frame}
+
+\begin{frame}{References}
+A. Miller (2022).
+\href{https://doi.org/10.1016/j.topol.2022.108321}{New definitions of Devaney's chaos}.
+\emph{Topology and its Applications}, 322, 108321.
+This paper treats continuous-time dynamics through semiflows.
+
+\medskip
+J. Banks, J. Brooks, G. Cairns, G. Davis, and P. Stacey (1992).
+\href{https://doi.org/10.1080/00029890.1992.11995856}{On Devaney's Definition of Chaos}.
+\emph{American Mathematical Monthly}, 99(4), 332--334.
+This paper treats iteration of a map.
+\end{frame}
+
+\section{Diagnostics}
+
+\begin{frame}{Diagnostics: Estimate Lyapunov exponents}
+For a smooth ODE $y'=f(y)$, integrate the trajectory and its
+variational equation $J'=Df(y(t))J$, starting with $J(0)=I$.
+
+\medskip
+At regular intervals factor $J=QR$, restart with $J=Q$, and record
+the diagonal entries of $R$. After $N$ intervals of length $\Delta t$,
+estimate the exponents by
+\[
+ \widehat\lambda_i=\frac{1}{N\Delta t}
+       \sum_{j=1}^{N}\log\bigl|(R_j)_{ii}\bigr|
+\]
+
+Check whether a positive estimate persists on a bounded trajectory
+after discarding transients, extending the run, and tightening the
+solver tolerances.
+\end{frame}
+
+\begin{frame}{Diagnostics: Check returns}
+\begin{itemize}
+  \item \textbf{Poincar\'e section.} Choose a surface transverse to the
+  flow. Record crossings in one direction and plot successive return
+  points. A periodic sequence of returns suggests a periodic orbit.
+  \item \textbf{Check a candidate orbit.} Use a near return as a starting
+  guess. Solve $P^k(p)=p$ for the first-return map $P$ and check the
+  residual $\|P^k(p)-p\|$. Here $k$ is the number of crossings to return.
+\end{itemize}
+
+\medskip
+Finite runs give evidence about sampled trajectories. Establishing
+transitivity and density of periodic points requires an argument on $X$.
+\end{frame}
+
+\begin{frame}{Diagnostics --- Recurrence plots}
+Sample $y_i=y(t_i)$ at equal time intervals. Choose a distance
+threshold $\varepsilon>0$ and mark the pair $(i,j)$ when
+$\|y_i-y_j\|<\varepsilon$. Both axes are sample indices.
+
+\[
+\begin{array}{c|cccc}
+ & 1 & 2 & 3 & 4\\\hline
+1 & \bullet & \cdot & \bullet & \cdot\\
+2 & \cdot & \bullet & \cdot & \bullet\\
+3 & \bullet & \cdot & \bullet & \cdot\\
+4 & \cdot & \bullet & \cdot & \bullet
+\end{array}
+\qquad
+\begin{gathered}
+ y_1=y_3=(1,0),\qquad y_2=y_4=(-1,0)\\
+ \varepsilon=1
+\end{gathered}
+\]
+
+The main diagonal compares each sample with itself. An off-diagonal
+run means two stretches of trajectory stay close for several samples.
+Here the two-sample pattern repeats. Compare plots at several thresholds
+to see which features persist.
+\end{frame}
+
+\begin{frame}{Recurrence in the R\"ossler flow}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[inner sep=0,anchor=south west] at (0,0)
+    {\includegraphics[width=5cm]{Rossler recurrence.png}};
+  \draw (0,0) rectangle (5,5);
+  \node[below] at (2.5,0) {Sample index $i$};
+  \node[above,rotate=90] at (0,2.5) {Sample index $j$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.49\textwidth}
+\[
+ \begin{aligned}
+ x'&=-y-z\\
+ y'&=x+0.2y\\
+ z'&=0.2+z(x-5.7)
+ \end{aligned}
+\]
+Starting from $(1,0,0)$, discard the first $100$ time units and sample
+$320$ states at intervals of $0.2$. Mark pairs of states with
+Euclidean distance below $1.5$.
+
+\medskip
+The broken bands parallel to the main diagonal show stretches of
+the trajectory that come close and then separate.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{References for diagnostics}
+G. Benettin, L. Galgani, A. Giorgilli, and J.-M. Strelcyn (1980).
+\href{https://doi.org/10.1007/BF02128236}{Lyapunov characteristic
+exponents for smooth dynamical systems and for Hamiltonian systems.
+A method for computing all of them. Part 2: Numerical application}.
+\emph{Meccanica}, 15, 21--30.
+
+\medskip
+S. Smale (1967).
+\href{https://doi.org/10.1090/S0002-9904-1967-11798-1}{Differentiable
+dynamical systems}. \emph{Bulletin of the American Mathematical Society},
+73, 747--817.
+
+\medskip
+J.-P. Eckmann, S. Oliffson Kamphorst, and D. Ruelle (1987).
+\href{https://doi.org/10.1209/0295-5075/4/9/004}{Recurrence plots of
+dynamical systems}. \emph{Europhysics Letters}, 4, 973--977.
+\end{frame}
+\end{document}

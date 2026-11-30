@@ -1,0 +1,88 @@
+\documentclass[12pt,letterpaper]{article}
+\input{WorksheetHeader.tex}
+\newcommand{\WorkBox}[1]{\boxed{\rule[-0.15in]{0pt}{0.45in}\makebox[#1]{}}}
+
+\usetikzlibrary{arrows.meta}
+\newcommand{\OneStoryBuilding}[4]{%
+  \begin{tikzpicture}[font=\small,
+    motion/.style={-{Stealth[length=2mm]},thick,dashed,mtuGreen},
+    force/.style={-{Stealth[length=2.8mm]},very thick,black}]
+    % Fixed foundation and displaced floor
+    \draw[gray!55,dashed] (-2.8,0)--(-2.8,1.6) (-1.2,1.45)--(1.2,1.45);
+    \draw[thick,fill=gray!40] (-1.5,-.15) rectangle (1.5,0);
+    \foreach \x in {-1.4,-1.15,...,1.35}
+      \draw[gray] (\x,-.15)--++(-.13,-.14);
+    \foreach \x in {-1.2,1.2}
+      \draw[line width=1.7pt] (\x,0)
+        .. controls (\x,.46) and ({\x+.55},.99) .. ({\x+.55},1.45);
+    \draw[thick,fill=gray!25] (-.65,1.4) rectangle (1.75,1.5);
+    \draw[motion] (-2.8,1.45)--(-.65,1.45) node[midway,above] {$y(t)$};
+
+    % Dashpot follows the line from foundation to floor.
+    \pgfmathsetmacro{\DamperAngle}{atan2(1.345,1)}
+    \pgfmathsetmacro{\DamperLength}{sqrt(1+1.345^2)}
+    \begin{scope}[shift={(.2,.055)},rotate=\DamperAngle]
+      \draw[thick] (0,0)--({.38*\DamperLength},0);
+      \draw[thick,fill=white] ({.38*\DamperLength},-.075)
+        rectangle ({.72*\DamperLength},.075);
+      \draw[thick] ({.55*\DamperLength},-.065)--({.55*\DamperLength},.065)
+        ({.55*\DamperLength},0)--(\DamperLength,0);
+    \end{scope}
+    \node[fill=white,inner sep=1.5pt] at (-.60,.68) {$k$};
+    \node[anchor=west,fill=white,inner sep=1.5pt] at (.92,.68) {$c$};
+
+    \draw[force] (1.75,1.45)--(4.55,1.45)
+      node[midway,above] {$#4\cos(\beta t)\,\mathrm{N}$};
+    \node[draw=mtuGreen,anchor=west,align=left,inner sep=3pt] at (2.05,.55)
+      {$m=#1\,\mathrm{kg}$\\
+       $k=#2\,\mathrm{N/m}$\\
+       $c=#3\,\mathrm{N\,s/m}$};
+  \end{tikzpicture}%
+}
+\newcommand{\AmplitudeFormula}{%
+  $\displaystyle\mathrm{amp}(\beta)=
+  \frac{f_0}{\sqrt{(k-m\beta^2)^2+(c\beta)^2}}$}
+
+\begin{document}
+\renewcommand{\labelenumi}{\thepage.\arabic{enumi}}
+\WorksheetHeading{Thursday Red Ord + Res}
+
+\begin{enumerate}
+\item $y_1=t^3$ solves $y''-\dfrac{6}{t^2}y=0$.
+Substitute $y=uy_1$ into the ODE. Show cancellation and set $w=u'$.
+\par $w$ eq. \quad $\WorkBox{3.5in}$
+\par $y_2(t)=\WorkBox{2in}\qquad y_c(t)=\WorkBox{3.3in}$
+
+\vfill
+\item The force shown is applied to the top story with displacement $y(t)$.
+\begin{center}
+\OneStoryBuilding{1}{4}{1}{2}
+\end{center}
+The second-order scalar ODE is \quad $\WorkBox{4.4in}$
+\par When $\beta=3$ \quad $y_c =$ \quad $\WorkBox{3.6in}$
+
+The steady-state amplitude is \AmplitudeFormula.
+\par $\mathrm{amp}(3)=\WorkBox{1.5in}$
+\end{enumerate}
+\vfill
+
+\newpage
+\begin{enumerate}
+\item $y_1=e^t$ solves $y''-2y'+y=0$.
+Substitute $y=uy_1$ into the ODE. Show cancellation and set $w=u'$.
+\par $w$ eq. \quad $\WorkBox{3.5in}$
+\par $y_2(t)=\WorkBox{2in}\qquad y_c(t)=\WorkBox{3.3in}$
+
+\vfill
+\item The force shown is applied to the top story with displacement $y(t)$.
+\begin{center}
+\OneStoryBuilding{2}{18}{2}{4}
+\end{center}
+The second-order scalar ODE is \quad $\WorkBox{4.4in}$
+\par When $\beta=3$ \quad $y_c =$ \quad $\WorkBox{3.6in}$
+
+The steady-state amplitude is \AmplitudeFormula.
+\par $\mathrm{amp}(3)=\WorkBox{1.5in}$
+\end{enumerate}
+\vfill
+\end{document}
