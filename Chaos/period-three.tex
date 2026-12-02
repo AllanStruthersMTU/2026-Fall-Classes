@@ -1,0 +1,414 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{LectureHeader}
+\lecturelabel{Period Three}
+\title{Period Three Implies Chaos}
+\subtitle{Li--Yorke chaos for continuous interval maps}
+\date{}
+\newcommand{\cov}{\mathrel{\longrightarrow}}
+\begin{document}
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Orbits and least period}
+A discrete dynamical system iterates a map $f:X\to X$:
+\[
+x_{n+1}=f(x_n),\qquad x_n=f^n(x_0).
+\]
+A point $x$ is periodic if $f^p(x)=x$ for some positive integer $p$.
+Its \textbf{least period} is the smallest such $p$.
+
+\medskip
+A point of least period three cycles through three distinct points:
+\[
+x\mapsto f(x)\mapsto f^2(x)\mapsto x.
+\]
+Least period one means a fixed point.
+\end{frame}
+
+\begin{frame}{Li--Yorke chaos}
+In a metric space $(X,d)$, distinct points $x,y$ form a
+\textbf{scrambled pair} if
+\[
+\liminf_{n\to\infty}d(f^n(x),f^n(y))=0,\qquad
+\limsup_{n\to\infty}d(f^n(x),f^n(y))>0.
+\]
+The pair is called scrambled because its orbits repeatedly come close
+and pull apart. 
+
+The pair gets arbitrarily close and separate
+by a fixed positive distance infinitely often.
+
+\medskip
+A set is scrambled if every distinct pair in it is scrambled.
+\textbf{Li--Yorke chaos} means the existence of an uncountable scrambled
+set. On a real interval we use $d(x,y)=|x-y|$.
+\end{frame}
+
+\begin{frame}{The Li--Yorke theorem}
+\begin{theorem}[Li and Yorke, 1975]
+Let $I\subseteq\mathbb R$ be an interval and $f:I\to I$ continuous.
+If $f$ has a point of least period three, then
+\begin{enumerate}
+\item $f$ has a point of every positive least period.
+\item There is an uncountable scrambled set $S\subseteq I$.
+\item For any $x\in S$ 
+and any periodic point $q$ of $f$
+\[
+\limsup_{n\to\infty}|f^n(x)-f^n(q)|>0.
+\]
+\end{enumerate}
+\end{theorem}
+\medskip
+The interval hypothesis matters. A cyclic permutation of a three-point
+space has period three and has only three points.
+\end{frame}
+
+\begin{frame}{The three-cycle forces interval coverings}
+Write the cycle as $a\mapsto b\mapsto c\mapsto a$, where $a<b<c$.
+This may require renumbering the points and choosing the direction of the coordinate axis.
+Set $K=[a,b]$ and $L=[b,c]$.
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.57cm]
+\draw[->,gray] (0,0)--(5.5,0) node[right] {$x$};
+\draw[->,gray] (0,0)--(0,3.6) node[above] {$f(x)$};
+\draw[very thick,mtuGreen] (1,2)--(3,3)--(5,1);
+\foreach \x/\y/\lab/\img in {1/2/a/b,3/3/b/c,5/1/c/a}{
+ \draw[dashed,gray] (\x,0)--(\x,\y)--(0,\y);
+ \fill[mtuGreen] (\x,\y) circle (2pt);
+ \node[below] at (\x,0) {$\lab$};
+ \node[left] at (0,\y) {$\img$};
+}
+\node[gray] at (7,2) {\scriptsize Schematic graph};
+\end{tikzpicture}
+\end{center}
+Write $A\cov B$ when $f(A)\supseteq B$. The intermediate value theorem
+gives $K\cov L$, $L\cov K$, and $L\cov L$ from the endpoint values.
+\end{frame}
+
+\begin{frame}{Pulling back a covered interval}
+\begin{lemma}
+If compact intervals $A$ and $B=[u,v]$ satisfy $A\cov B$,
+there is a compact subinterval $A'\subseteq A$ with $f(A')=B$.
+\end{lemma}
+
+\begin{proof}
+For $u<v$, choose preimages of $u$ and $v$ in $A$.
+Read the segment from the preimage of $u$ toward the preimage of $v$,
+in either direction along the line.
+\begin{enumerate}
+\item Stop at the first point whose image is $v$.
+\item Take the last point before that stop whose image is $u$.
+\end{enumerate}
+Continuity keeps the images of the intervening points in $(u,v)$.
+The closed segment maps onto $[u,v]$. If $u=v$, use a single preimage.
+\end{proof}
+\end{frame}
+
+\begin{frame}{Covering chains give actual itineraries}
+Suppose $A_0\cov A_1\cov\cdots\cov A_m$.
+Set $B_m=A_m$ and pull back in reverse order to get $B_i\subseteq A_i$
+with $f(B_i)=B_{i+1}$. Then
+\[
+f^i(B_0)=B_i\subseteq A_i\qquad (0\le i\le m).
+\]
+For an infinite chain, let
+\[
+E_m=\{x\in A_0:\ f^i(x)\in A_i\text{ for }0\le i\le m\}.
+\]
+Every $E_m$ is nonempty by the finite construction. The sets are
+closed in compact $A_0$ and nested, so a point of $\bigcap_m E_m$
+follows the entire itinerary.
+
+\medskip
+\textbf{Plain language.} Each interval covers 
+the next so a single starting point visits the 
+intervals in order even when the list goes on 
+forever. This list is an \emph{itinerary}.
+\end{frame}
+
+\begin{frame}{A closed chain gives a periodic point}
+If $A_0\cov A_1\cov\cdots\cov A_p=A_0$, then the finite pullback gives $B_0\subseteq A_0$ with $f^p(B_0)=A_0$.
+
+\medskip
+At a preimage in $B_0$ of the left endpoint of $A_0$,
+$f^p(t)-t\le0$. At a preimage of the right endpoint, $f^p(t)-t\ge0$.
+The intermediate value theorem gives $x\in B_0$ with
+\[
+f^p(x)=x,\qquad f^i(x)\in A_i\quad (0\le i\le p).
+\]
+The itinerary can also rule out earlier returns.
+\end{frame}
+
+\begin{frame}{Forcing every least period: why $L$ covers itself}
+Recall $K=[a,b]$ and $L=[b,c]$, where $a<b<c$.
+At the two endpoints of $L$,
+\[
+f(b)=c,\qquad f(c)=a.
+\]
+As the input goes from $b$ to $c$, the continuous output goes
+from $c$ to $a$. By the intermediate value theorem, for every
+$y\in[a,c]$ there is some $t\in[b,c]$ with $f(t)=y$.
+\[
+f(L)\supseteq[a,c]=K\cup L.
+\]
+So $L\cov L$ lets us repeat $L$ in an itinerary, and $L\cov K$
+lets us go back to $K$.
+\end{frame}
+
+\begin{frame}{Forcing least period one}
+Use the closed chain
+\[
+L\cov L.
+\]
+The closed-chain result gives a point $x\in L$ with $f(x)=x$.
+
+\medskip
+We can also see this directly from the endpoint values:
+\[
+f(b)-b=c-b>0,\qquad f(c)-c=a-c<0.
+\]
+Continuity forces $f(x)-x=0$ at some $x$ between $b$ and $c$.
+\end{frame}
+
+\begin{frame}{Forcing least period two}
+The endpoints of $K$ satisfy $f(a)=b$ and $f(b)=c$.
+Continuity gives $K\cov L$. Combine it with $L\cov K$:
+\[
+K\cov L\cov K.
+\]
+The closed-chain result gives $x\in K$ with $f(x)\in L$ and
+$f^2(x)=x$.
+
+\medskip
+If $f(x)=x$, then $x\in K\cap L=\{b\}$. But $f(b)=c\ne b$.
+Thus the first return is after two iterations.
+\end{frame}
+
+\begin{frame}{Forcing least period three and beyond}
+The original cycle already supplies least period three.
+For period four, insert two copies of the step $L\cov L$:
+\[
+K\cov L\cov L\cov L\cov K.
+\]
+For any desired $p\ge4$, use the same pattern with $p-1$
+intermediate visits to $L$:
+\[
+K\cov\underbrace{L\cov\cdots\cov L}_{p-1\text{ visits}}\cov K.
+\]
+The closed-chain result gives a point $x\in K$ with $f^p(x)=x$.
+All intermediate iterates are in $L$.
+\end{frame}
+
+\begin{frame}{Why the least period is exactly $p$}
+For the chain on the previous slide, suppose $x$ returned after
+$i$ iterations for some $1\le i<p$. Then
+\[
+x=f^i(x)\in L,\qquad x\in K,
+\]
+so $x=b$, the only point in both intervals.
+
+\medskip
+The itinerary also requires $f^2(x)\in L$. But for $x=b$,
+\[
+f^2(b)=f(c)=a\notin L.
+\]
+This rules out every earlier return. Thus $p$ is the least period.
+\end{frame}
+
+\begin{frame}{Forcing Two Orbits Apart}
+The intervals $K$ and $L$ intersect at $b$. We need to force some
+separation at $b$.
+
+\begin{lemma}
+An orbit that starts in $K$ and is in $L$ two steps later cannot
+start too close to $b$. More precisely, there is a $\delta>0$ such
+that every such starting point lies to the left of $b-\delta$.
+\end{lemma}
+
+\begin{proof}
+Since $f^2(b)=a<b$, continuity gives some $0<\delta<b-a$ such that
+\[
+ f^2(t)<b \quad \mbox{for} \quad b-\delta\le t\le b.
+\]
+Since $L=[b,c]$, the starting point must lie left of $b-\delta$.
+Every point in $L$ is at or to the right of $b$, so the gap exceeds $\delta$.
+\end{proof}
+\end{frame}
+
+\begin{frame}{Constructing Nested Intervals Inside $L$}
+Set $[u_0,v_0]=[b,c]$ and construct nested intervals with
+\[
+[u_{m+1},v_{m+1}]\subseteq [u_m,v_m],
+\qquad f(u_{m+1})=v_m,\quad f(v_{m+1})=u_m.
+\]
+The left endpoint maps to $v_m$ or higher, and the right endpoint
+maps to $u_m$ or lower:
+\[
+\begin{aligned}
+f(v_0)=a &< u_0 < v_0=f(u_0),\\
+f(v_m)=u_{m-1} &\le u_m < v_m \le v_{m-1}=f(u_m)
+\qquad \text{for } m\ge1.
+\end{aligned}
+\]
+Scan from right to left. By continuity, the image hits $u_m$
+and then $v_m$. Call the corresponding inputs $v_{m+1}$ and
+$u_{m+1}$, respectively.
+
+\medskip
+Let $u_*=\lim_{m\to\infty}u_m$ and $v_*=\lim_{m\to\infty}v_m$.
+By continuity, $f(u_*)=v_*$ and $f(v_*)=u_*$.
+\vfill
+\end{frame}
+
+\begin{frame}{Thin intervals with a route back to $K$}
+Define $C_m=[u_m,u_*]$ and $D_m=[v_*,v_m]$.
+Both lie in $L$, and their lengths tend to zero.
+The endpoint images give
+\[
+C_{m+1}\cov D_m,\qquad D_{m+1}\cov C_m.
+\]
+For example, the endpoints of $C_{m+1}$ map to $v_m$ and $v_*$.
+The endpoints of $D_0=[v_*,c]$ map to $u_*\ge b$ and $a$,
+so $D_0\cov K$.
+
+\medskip
+A shared visit to a thin interval brings two orbits close. The
+route back to $K$ lets us set up 
+a later separation with one orbit
+in $K$ and the other in $L$.
+
+\vfill
+\end{frame}
+
+\begin{frame}{Itinerary Choices per stage}
+Choose an infinite bit string $s=(s_1,s_2,\ldots)$ of zeros and ones.
+At the start of stage $j$, the marker interval is $M_j=K$ if $s_j=0$
+and $M_j=L$ if $s_j=1$. The covering chain for stage $j$ is
+\[
+\begin{gathered}
+M_j\cov L\cov L\cov C_{2j+1}\cov D_{2j}\cov C_{2j-1}\cov\cdots\cov C_1\cov D_0\\[4pt]
+D_0\cov K\cov L\cov L\cov M_{j+1}.
+\end{gathered}
+\]
+\begin{itemize}
+	\item Two visits to $L$ follow each marker. Differing
+	bits force a separation by the separation lemma. A shared visit
+	to the shrinking interval $C_{2j+1}$ brings the orbits close.
+	The final $L$ covers either next marker.
+	\item Stage lengths vary with $j$ and are the same for every
+	bit string. Marker and thin-interval visits therefore occur
+	at the same iterations for all bit strings.
+	\item For every bit string, there is an orbit that follows the
+	prescribed itinerary.
+\end{itemize}
+\vfill
+\end{frame}
+
+\begin{frame}{Building a marker 
+bit string $s(r)$ from an input bit string $r$}
+To build $s(r)$, copy the first bit $r_1$ from
+$r=(r_1,r_2,\ldots)$,
+then go back to the start and copy the first two bits
+$r_1,r_2$,
+ then go back and copy the first three and continue
+ in the same way.
+
+\medskip
+For example, take $r=10110010\ldots$.
+\[
+\begin{array}{c|cccccc}
+\text{Number of bits copied} & 1 & 2 & 3 & 4 & 5 & 6\\
+\text{Copy from the start of }r & 1 & 10 & 101 & 1011 & 10110 & 101100
+\end{array}
+\]
+Join the copies in order:
+\[
+s(r)=1\;|\;10\;|\;101\;|\;1011\;|\;10110\;|\;101100\;|\;\cdots .
+\]
+Vertical bars show where each copy ends. Bits 
+specify markers for successive stages.
+\vfill
+\end{frame}
+
+\begin{frame}{Uncountably many scrambled orbits}
+For each input bit string $r$, choose a point $x_r$ whose orbit
+follows the itinerary for $s(r)$. Take two distinct input strings
+$r$ and $r'$ that differ at bit $k$. Then $s(r)$ and $s(r')$ disagree
+in every copied block of length at least $k$.
+
+\begin{itemize}
+\item At each disagreement, one orbit visits $K$ and the other
+visits $L$. Both visit $L$ two steps later, so the separation
+lemma gives a gap greater than $\delta$ at the marker.
+\item At each stage $j$, both orbits visit $C_{2j+1}$ at the same
+iteration. Their distance is at most $u_*-u_{2j+1}\to0$.
+\end{itemize}
+Conclusions
+\begin{itemize}
+	\item The gaps make $x_r$ and $x_{r'}$ distinct.
+	\item The infinitely many gaps and arbitrarily close visits make the pair scrambled.
+\item The input bit strings are uncountable, so the set of distinct points $x_r$ is uncountable.
+\end{itemize}
+\vfill
+\end{frame}
+
+\begin{frame}{Example: one differing bit gives repeated separations}
+Take two input strings that differ only at their second bit:
+\[
+r=(0,0,0,0,\ldots),\qquad r'=(0,1,0,0,\ldots).
+\]
+Copy and join the prefixes of lengths $1,2,3,\ldots$:
+\[
+\begin{aligned}
+s(r)  &= 0\;|\;00\;|\;000\;|\;0000\;|\;\cdots,\\
+s(r') &= 0\;|\;0\mathbf{1}\;|\;0\mathbf{1}0\;|\;0\mathbf{1}00\;|\;\cdots.
+\end{aligned}
+\]
+The bars separate copies of successive prefixes. Each bold $1$
+in $s(r')$ aligns with a $0$ in $s(r)$. The orbits use different
+markers at those stages, so the separation lemma gives a positive gap.
+\vfill
+\end{frame}
+
+\begin{frame}{Separation from the periodic orbit of $q$}
+\begin{lemma}
+For each constructed point $x_r$ and every periodic point $q$ of $f$,
+\[
+\limsup_{n\to\infty}|f^n(x_r)-f^n(q)|>0.
+\]
+\end{lemma}
+
+\begin{proof}
+Assume $\limsup_{n\to\infty}|f^n(x_r)-f^n(q)|=0$
+and $p$ is the least period of $q$.
+The orbit of $x_r$ has arbitrarily long
+runs of at $p$ consecutive visits to $L$
+sampling all the steps of the $q$s orbit of $q$.
+Since $L$ is closed convergence puts every
+step of $q$ in $L$.
+
+However $x_r$ visits $K$ and the 
+separation lemma puts those visits a 
+distance greater than $\delta$ from $L$ which 
+is a contradiction. 
+\end{proof}
+\vfill
+\end{frame}
+
+\begin{frame}{One cycle, two consequences}
+\[
+a\mapsto b\mapsto c\mapsto a
+\qquad\Longrightarrow\qquad K\cov L,\quad L\cov K,\quad L\cov L.
+\]
+Closed chains yield every least period. Infinite chains give orbits
+that repeatedly share shrinking intervals and repeatedly separate
+at their differing visits to $K$ and $L$.
+
+\vfill
+\small
+Tien-Yien Li and James A. Yorke, \emph{Period Three Implies Chaos},
+\emph{American Mathematical Monthly} 82 (1975), 985--992.
+\href{https://www.its.caltech.edu/~matilde/LiYorke.pdf}{Original article}.
+\end{frame}
+\end{document}
