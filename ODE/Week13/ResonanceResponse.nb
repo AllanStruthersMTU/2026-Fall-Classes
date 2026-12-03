@@ -1,0 +1,372 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     12269,        364]
+NotebookOptionsPosition[     11435,        341]
+NotebookOutlinePosition[     11844,        357]
+CellTagsIndexPosition[     11801,        354]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Resonance Response", "Title",
+ CellChangeTimes->{{4.005304124018238*^9, 
+  4.0053041303466296`*^9}},ExpressionUUID->"0576933f-7b33-4f0b-b02c-\
+fa9a48ae2d69"],
+
+Cell[TextData[{
+ "For small damping ",
+ Cell[BoxData[
+  FormBox["c", TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "7c34e61f-d160-4050-81a2-9785a2ee4d0f"],
+ " the  ODE \n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     RowBox[{"m", " ", 
+      RowBox[{"y", "''"}]}], " ", "+", " ", 
+     RowBox[{"c", " ", 
+      RowBox[{"y", "'"}]}], " ", "+", " ", 
+     RowBox[{"k", " ", "y"}]}], "=", 
+    RowBox[{
+     SubscriptBox["f", "0"], 
+     RowBox[{"cos", "(", 
+      RowBox[{"\[Beta]", " ", "t"}], ")"}]}]}], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "9ed79faa-edee-413b-8f4d-38cbad40d88a"],
+ " \nhas solution ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"y", "=", 
+    RowBox[{
+     SubscriptBox["y", "c"], "+", 
+     SubscriptBox["y", "p"]}]}], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "9e72dc14-1a12-4251-8a5b-5c3d5a6b8099"],
+ " where the long time particular solution is\n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["y", "p"], "=", 
+    FractionBox[
+     SubscriptBox["f", "0"], 
+     SqrtBox[
+      RowBox[{
+       SuperscriptBox[
+        RowBox[{"(", 
+         RowBox[{"k", "-", " ", 
+          RowBox[{"m", " ", 
+           SuperscriptBox["\[Beta]", "2"]}]}], ")"}], "2"], "+", 
+       SuperscriptBox[
+        RowBox[{"(", 
+         RowBox[{"c", " ", "\[Beta]"}], ")"}], "2"]}]]]}], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "6a5c2744-0039-415b-bbb7-7ebab17e939c"],
+ "\nand the transient complementary solution\n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["y", "c"], "=", 
+    RowBox[{
+     SuperscriptBox["e", 
+      RowBox[{
+       RowBox[{"-", 
+        FractionBox["c", 
+         RowBox[{"2", "m"}]]}], "t"}]], "(", 
+     RowBox[{
+      RowBox[{
+       SubscriptBox["c", "1"], 
+       RowBox[{"cos", "(", 
+        RowBox[{"\[Omega]", " ", "t"}], " ", ")"}]}], "+", " ", 
+      RowBox[{
+       SubscriptBox["c", "2"], 
+       RowBox[{"sin", "(", 
+        RowBox[{"\[Omega]", " ", "t"}], ")"}]}]}], ")"}]}], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "71df4e02-32ac-420a-8190-474a0fb3abe8"],
+ "\nwhere ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Omega]", "=", 
+    SqrtBox[
+     RowBox[{
+      FractionBox["k", "m"], "-", 
+      SuperscriptBox[
+       RowBox[{"(", 
+        FractionBox["c", 
+         RowBox[{"2", " ", "m"}]], ")"}], "2"]}]]}], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "f7cba2fb-6c56-4195-a695-3dc3f948201a"],
+ "."
+}], "Text",
+ CellChangeTimes->{{4.0053041376940317`*^9, 4.0053044670743475`*^9}, {
+  4.005304642898443*^9, 
+  4.0053047427407236`*^9}},ExpressionUUID->"cacd6e37-3c75-42c8-9297-\
+ba96a3e659fb"],
+
+Cell[TextData[{
+ "The amplification factor ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox[
+    RowBox[{"(", 
+     RowBox[{
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{"k", "-", " ", 
+         RowBox[{"m", " ", 
+          SuperscriptBox["\[Beta]", "2"]}]}], ")"}], "2"], "+", 
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{"c", " ", "\[Beta]"}], ")"}], "2"]}], ")"}], 
+    RowBox[{
+     RowBox[{"-", "1"}], "/", "2"}]], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "0ae07632-25f8-4089-9e5d-4404c5a66672"],
+ " is large if the forcing frequency ",
+ Cell[BoxData[
+  FormBox["\[Beta]", TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "26db4674-9f51-4fff-b339-23ebe4b55089"],
+ " makes the positive quantity \n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"g", "(", "\[Beta]", ")"}], "=", 
+    RowBox[{
+     SuperscriptBox[
+      RowBox[{"(", 
+       RowBox[{"k", "-", " ", 
+        RowBox[{"m", " ", 
+         SuperscriptBox["\[Beta]", "2"]}]}], ")"}], "2"], "+", 
+     SuperscriptBox[
+      RowBox[{"(", 
+       RowBox[{"c", " ", "\[Beta]"}], ")"}], "2"]}]}], TraditionalForm]],
+  ExpressionUUID->"5076a8b2-582a-4797-ba75-b47e670c5d17"],
+ " \nsmall.  The derivative of ",
+ Cell[BoxData[
+  FormBox["g", TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "3a8391ca-ca08-4d0b-892a-833e83c52bbf"],
+ " is not too bad\n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     RowBox[{"g", "'"}], 
+     RowBox[{"(", "\[Beta]", ")"}]}], "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"2", " ", 
+       SuperscriptBox["c", "2"], " ", "\[Beta]"}], "-", 
+      RowBox[{"4", " ", "m", " ", "\[Beta]", " ", 
+       RowBox[{"(", 
+        RowBox[{"k", "-", 
+         RowBox[{"m", " ", 
+          SuperscriptBox["\[Beta]", "2"]}]}], ")"}]}]}], "=", 
+     RowBox[{
+      RowBox[{"\[Beta]", "(", 
+       RowBox[{
+        RowBox[{"2", " ", 
+         SuperscriptBox["m", "2"], 
+         SuperscriptBox["\[Beta]", "2"]}], "-", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"2", " ", "k", " ", "m"}], " ", "-", 
+          SuperscriptBox["c", "2"]}], ")"}]}], ")"}], " ", "."}]}]}], 
+   TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "f920f614-a938-492d-9076-e7a45d08beb9"],
+ "\nSo g(\[Beta]) has a minimum at \n\t",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Beta]", "=", 
+    RowBox[{
+     FractionBox[
+      SqrtBox[
+       RowBox[{
+        RowBox[{"-", 
+         SuperscriptBox["c", "2"]}], "+", 
+        RowBox[{"2", " ", "k", " ", "m"}]}]], 
+      RowBox[{
+       SqrtBox["2"], " ", "m"}]], "=", 
+     RowBox[{
+      SqrtBox[
+       RowBox[{
+        FractionBox["k", "m"], "-", 
+        SuperscriptBox[
+         RowBox[{"(", 
+          FractionBox["c", 
+           RowBox[{"2", "m"}]], ")"}], "2"]}]], "=", "\[Omega]"}]}]}], 
+   TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "5ae6a7ad-0ca0-4ded-8354-d7f0fe867982"],
+ "\nAt that minimum the the amplification is simply ",
+ Cell[BoxData[
+  FormBox[
+   FractionBox[
+    SubscriptBox["f", "0"], 
+    RowBox[{"c", " ", "\[Omega]"}]], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "5d13d71a-85bf-474c-8f72-a9f15b86ad99"],
+ ".  Just a plot to check.  "
+}], "Text",
+ InitializationCell->True,
+ CellChangeTimes->{{4.0053047549313183`*^9, 4.0053048840734863`*^9}, {
+  4.005305002147639*^9, 4.005305090206293*^9}, {4.0053051547139826`*^9, 
+  4.005305296112441*^9}, {4.0053053689790773`*^9, 4.0053054277315884`*^9}, {
+  4.0053055168662643`*^9, 4.005305569761908*^9}, {4.0053109016995535`*^9, 
+  4.0053109060902476`*^9}},ExpressionUUID->"7cb8caba-779f-4cce-954f-\
+b39f27883c6f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"1", "/", 
+        SqrtBox[
+         RowBox[{
+          SuperscriptBox[
+           RowBox[{"(", 
+            RowBox[{"k", "-", " ", 
+             RowBox[{"m", " ", 
+              SuperscriptBox["\[Beta]", "2"]}]}], ")"}], "2"], "+", 
+          SuperscriptBox[
+           RowBox[{"(", 
+            RowBox[{"c", " ", "\[Beta]"}], ")"}], "2"]}]]}], ",", 
+       FractionBox["1", 
+        RowBox[{"c", " ", 
+         SqrtBox[
+          RowBox[{
+           FractionBox["k", "m"], "-", 
+           SuperscriptBox[
+            RowBox[{"(", 
+             FractionBox["c", 
+              RowBox[{"2", " ", "m"}]], ")"}], "2"]}]], " "}]]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"\[Beta]", ",", "0", ",", " ", "3"}], "}"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"PlotPoints", "->", 
+      SuperscriptBox["10", "4"]}], ",", "\[IndentingNewLine]", 
+     RowBox[{"PlotRange", "->", "All"}], ",", "\[IndentingNewLine]", 
+     RowBox[{"AxesLabel", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"\"\<\[Beta]\>\"", ",", "\"\<amp\>\""}], "}"}]}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"GridLines", "\[Rule]", "Automatic"}]}], "]"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"m", ",", "1"}], "}"}], ",", "0", ",", " ", "10"}], "}"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"k", ",", "1"}], "}"}], ",", "0", ",", " ", "10"}], "}"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"c", ",", "0.01"}], "}"}], ",", "0", ",", " ", "0.1"}], "}"}]}],
+   "]"}]], "Input",
+ CellChangeTimes->{{4.005310816728929*^9, 4.0053108353884835`*^9}},
+ CellLabel->"In[41]:=",ExpressionUUID->"d212e4c4-9293-4151-bb0d-ba90d4157ef4"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`c$$ = 0.01, $CellContext`k$$ = 
+    1, $CellContext`m$$ = 1, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`m$$], 1}, 0, 10}, {{
+       Hold[$CellContext`k$$], 1}, 0, 10}, {{
+       Hold[$CellContext`c$$], 0.01}, 0, 0.1}}, Typeset`size$$ = {
+    360., {111., 115.81131782990781`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = True}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`c$$ = 0.01, $CellContext`k$$ = 
+        1, $CellContext`m$$ = 1}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, "Body" :> 
+      Plot[{1/Sqrt[($CellContext`k$$ - $CellContext`m$$ \
+$CellContext`\[Beta]^2)^2 + ($CellContext`c$$ $CellContext`\[Beta])^2], 
+         1/($CellContext`c$$ 
+         Sqrt[$CellContext`k$$/$CellContext`m$$ - ($CellContext`c$$/(
+            2 $CellContext`m$$))^2])}, {$CellContext`\[Beta], 0, 3}, 
+        PlotPoints -> 10^4, PlotRange -> All, AxesLabel -> {"\[Beta]", "amp"},
+         GridLines -> Automatic], 
+      "Specifications" :> {{{$CellContext`m$$, 1}, 0, 
+         10}, {{$CellContext`k$$, 1}, 0, 10}, {{$CellContext`c$$, 0.01}, 0, 
+         0.1}}, "Options" :> {}, "DefaultOptions" :> {}],
+     ImageSizeCache->{409., {178.134033203125, 183.865966796875}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{4.0053108360870857`*^9, 4.0053108773452816`*^9},
+ CellLabel->"Out[41]=",ExpressionUUID->"1b12c398-d7ef-47f5-8da2-890542c83ec0"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{582.5, 655.5},
+WindowMargins->{{Automatic, -871.5}, {Automatic, -244.5}},
+FrontEndVersion->"12.3 for Microsoft Windows (64-bit) (July 9, 2021)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"0f520e9f-5e42-4445-a6b2-7c764c9289bd"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 163, 3, 98, "Title",ExpressionUUID->"0576933f-7b33-4f0b-b02c-fa9a48ae2d69"],
+Cell[746, 27, 2720, 90, 205, "Text",ExpressionUUID->"cacd6e37-3c75-42c8-9297-ba96a3e659fb"],
+Cell[3469, 119, 3669, 113, 216, "Text",ExpressionUUID->"7cb8caba-779f-4cce-954f-b39f27883c6f",
+ InitializationCell->True],
+Cell[CellGroupData[{
+Cell[7163, 236, 1945, 55, 248, "Input",ExpressionUUID->"d212e4c4-9293-4151-bb0d-ba90d4157ef4"],
+Cell[9111, 293, 2296, 44, 381, "Output",ExpressionUUID->"1b12c398-d7ef-47f5-8da2-890542c83ec0"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
