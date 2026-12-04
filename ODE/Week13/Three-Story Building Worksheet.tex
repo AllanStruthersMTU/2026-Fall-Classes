@@ -12,19 +12,11 @@
 \pagestyle{empty}
 % Fixed name-box dimensions and page position shared by every worksheet.
 \newcommand{\WorksheetNameBox}{%
-  \begingroup\setlength{\fboxsep}{3pt}\setlength{\fboxrule}{0.4pt}%
+  \setlength{\fboxsep}{3pt}\setlength{\fboxrule}{0.4pt}%
   \fbox{\rule[-0.30in]{0pt}{0.42in}\makebox[4.24in][l]{Name:}}%
-  \endgroup}
+  }
 \newcommand{\WorksheetHeading}[1]{%
   \noindent{\small\textbf{MA3521 --- #1}}\hfill\WorksheetNameBox\par}
-% A blank entry with fixed writing room, usable inside a matrix.
-\newcommand{\AnswerEntry}{\rule[-0.17in]{0pt}{0.47in}\makebox[0.67in]{}}
-\newcommand{\AnswerVector}{\begin{pmatrix}\AnswerEntry\\\AnswerEntry\\\AnswerEntry\end{pmatrix}}
-\newcommand{\AnswerMatrix}{\begin{pmatrix}
-  \AnswerEntry&\AnswerEntry&\AnswerEntry\\
-  \AnswerEntry&\AnswerEntry&\AnswerEntry\\
-  \AnswerEntry&\AnswerEntry&\AnswerEntry
-\end{pmatrix}}
 % Reusable shear-building sketch. Displacements are absolute, measured from rest.
 % Numeric data: masses in kg, stiffnesses in N/m, damping in N s/m.
 % Drawing offsets are independent of physical units.
@@ -49,7 +41,6 @@
   \end{scope}}
 
 \newcommand{\ThreeStoryBuilding}[1]{%
-  \begingroup
   \pgfkeys{/ode building/.cd,
     basemotion={\sin(t)},baseoffset=.30,offset1=.65,offset2=1.05,offset3=1.45,
     mass1=4,mass2=3,mass3=2,
@@ -107,36 +98,11 @@
     \draw[motion] (-3.15,-.02)--({\ODEbase-1.5},-.02);
     \node[above,mtuGreen] at (-2.6,-.02) {$y_0(t)$};
   \end{tikzpicture}%
-  \endgroup}
+  }
 
-\newcommand{\BuildingEntry}{%
-  \rule[-0.12in]{0pt}{0.36in}%
-  \makebox[0.49in]{}}
-\newcommand{\BuildingSixVector}{\begin{pmatrix}
-\BuildingEntry\\\BuildingEntry\\\BuildingEntry\\
-\BuildingEntry\\\BuildingEntry\\\BuildingEntry
-\end{pmatrix}}
-\newcommand{\BuildingSixMatrix}{\begin{pmatrix}
-\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry\\
-\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry\\
-\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry\\
-\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry\\
-\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry\\
-\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry&\BuildingEntry
-\end{pmatrix}}
-
-% Narrower entry guides for the simpler mass and damping matrices.
-\newcommand{\BuildingSmallMatrix}{\begingroup
-\renewcommand{\AnswerEntry}{%
-  \rule[-0.12in]{0pt}{0.36in}%
-  \makebox[0.33in]{}}
-\AnswerMatrix\endgroup}
 % Shared layout: problem number, diagram data, initial positions, initial velocities.
 \newcommand{\BuildingProblem}[4]{%
-\begingroup
 \setlength{\parskip}{3pt}
-\setlength{\arraycolsep}{2pt}
-\renewcommand{\AnswerEntry}{\BuildingEntry}
 \ifnum#1=1\relax
 \WorksheetHeading{Three-Story Building}
 \fi
@@ -151,18 +117,84 @@ Initial velocities: $\vect{y}'(0)=#4$.\par
 }\par
 \vspace{5pt}\hrule\vspace{5pt}
 
-\textbf{#1a.} Fill in $M\vect{y}''+C\vect{y}'+K\vect{y}=\vect{b}(t)$. Do not solve.
-
-\noindent$\displaystyle M=\;\BuildingSmallMatrix\; C=\;\BuildingSmallMatrix\; K=\;\AnswerMatrix\;\vect{b}(t)=\AnswerVector$\par
-\vfill\hrule\vspace{5pt}
-\textbf{#1b.} With $\vect{z}=(\vect{y},\vect{y}')=(y_1,y_2,y_3,y_1',y_2',y_3')$, fill in $\vect{z}'=A\vect{z}+\vect{g}(t)$ and $\vect{z}(0)=\vect{z}_0$.
-
-\noindent$\displaystyle
-A=\BuildingSixMatrix\;\vect{g}(t)=\BuildingSixVector\;\vect{z}_0=\BuildingSixVector
-$\par
-\endgroup
+\textbf{#1a.} The second-order system 
+\(M\vect{y}''+C\vect{y}'+K\vect{y}=\vect{b}(t)\).
+has
+\[
+M=m\begin{pmatrix}
+1 & 0 & 0\\
+0 & 1 & 0\\
+0 & 0 & 1
+\end{pmatrix},\qquad
+C=c\begin{pmatrix}
+2 & -1 & 0\\
+-1 & 2 & -1\\
+0 & -1 & 1
+\end{pmatrix},\qquad
+K=k\begin{pmatrix}
+2 & -1 & 0\\
+-1 & 2 & -1\\
+0 & -1 & 1
+\end{pmatrix},\qquad
+\vect{b}(t)=\begin{pmatrix}
+k y_0(t)+c y_0'(t)\\
+0\\
+0
+\end{pmatrix}.
+\]
+\hrule\vspace{5pt}
+\textbf{#1b.} The undriven homogeneous system
+\( \vect{z}'= A \vect{z}+\vect{0}\) 
+for \(\vect{z}=(y_1,y_2,y_3,y_1',y_2',y_3')\)
+has 
+\[
+A=
+\begin{pmatrix}
+0 & 0 & 0 & 1 & 0 & 0\\
+0 & 0 & 0 & 0 & 1 & 0\\
+0 & 0 & 0 & 0 & 0 & 1\\
+-2k/m & k/m & 0 & -2c/m & c/m & 0\\
+k/m & -2k/m & k/m & c/m & -2c/m & c/m\\
+0 & k/m & -k/m & 0 & c/m & -c/m
+\end{pmatrix}
+=
+\begin{pmatrix}
+0 & 0 & 0 & 1 & 0 & 0\\
+0 & 0 & 0 & 0 & 1 & 0\\
+0 & 0 & 0 & 0 & 0 & 1\\
+-2\omega_0^2 & \omega_0^2 & 0 & -2\gamma & \gamma & 0\\
+\omega_0^2 & -2\omega_0^2 & \omega_0^2 & \gamma & -2\gamma & \gamma\\
+0 & \omega_0^2 & -\omega_0^2 & 0 & \gamma & -\gamma
+\end{pmatrix}
+\]
+with the normalized coefficients (in  \(\mathrm{s}^{-1}\)) 
+\(\omega_0=\sqrt{k/m}\)
+and  
+\(\gamma=c/m\).
 }
 
 \begin{document}
 \BuildingProblem{1}{}{(u_1,u_2,u_3)}{(v_1,v_2,v_3)}
+\vspace{5pt}\hrule\vspace{5pt}
+\textbf{1c.} Record signed horizontal distance in 
+mm on the worksheet, positive to the right and negative to the left.
+\par\nopagebreak[4]
+\noindent\makebox[\linewidth][c]{%
+  \includegraphics[width=2.65in]{4.3-Hz-reference.png}\hspace{0.17in}%
+  \includegraphics[width=2.65in]{12.2-Hz-opposite-reference.png}}%
+\par\nopagebreak[4]
+\noindent\makebox[\linewidth][c]{%
+  \renewcommand{\arraystretch}{1.2}%
+  \begin{tabular}{|l|c|c|}
+    \hline
+    Floor & Frame 401 (4.3 Hz) & Frame 2245 (12.2 Hz) \\
+    \hline
+    1 (bottom) & \rule{1.3in}{0pt}\rule{0pt}{2.8ex} & \rule{1.3in}{0pt} \\
+    \hline
+    2 (middle) & \rule{0pt}{2.8ex} & \\
+    \hline
+    3 (top) & \rule{0pt}{2.8ex} & \\
+    \hline
+  \end{tabular}}%
+\par
 \end{document}

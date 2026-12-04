@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.10)  2 DEC 2026 14:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.10)  4 DEC 2026 10:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -517,20 +517,20 @@ File: l3backend-pdftex.def 2026-08-10 L3 backend support: PDF output (pdfTeX)
 ) (Three-Story Building Worksheet.aux)
 \openout1 = `"Three-Story Building Worksheet.aux"'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 166.
-LaTeX Font Info:    ... okay on input line 166.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 166.
-LaTeX Font Info:    ... okay on input line 166.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 166.
-LaTeX Font Info:    ... okay on input line 166.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 166.
-LaTeX Font Info:    ... okay on input line 166.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 166.
-LaTeX Font Info:    ... okay on input line 166.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 166.
-LaTeX Font Info:    ... okay on input line 166.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 166.
-LaTeX Font Info:    ... okay on input line 166.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 176.
+LaTeX Font Info:    ... okay on input line 176.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 176.
+LaTeX Font Info:    ... okay on input line 176.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 176.
+LaTeX Font Info:    ... okay on input line 176.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 176.
+LaTeX Font Info:    ... okay on input line 176.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 176.
+LaTeX Font Info:    ... okay on input line 176.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 176.
+LaTeX Font Info:    ... okay on input line 176.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 176.
+LaTeX Font Info:    ... okay on input line 176.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -592,36 +592,49 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 pdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-LaTeX Font Info:    Trying to load font information for U+msa on input line 167
+LaTeX Font Info:    Trying to load font information for U+msa on input line 177
 .
 
 (C:\Users\AllanStruthers\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.
 fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 167
+LaTeX Font Info:    Trying to load font information for U+msb on input line 177
 .
 
 (C:\Users\AllanStruthers\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.
 fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) [1
+)
+<4.3-Hz-reference.png, id=4, 642.4pt x 513.92pt>
+File: 4.3-Hz-reference.png Graphic file (type png)
+<use 4.3-Hz-reference.png>
+Package pdftex.def Info: 4.3-Hz-reference.png  used on input line 184.
+(pdftex.def)             Requested size: 191.51505pt x 153.21265pt.
+<12.2-Hz-opposite-reference.png, id=5, 642.4pt x 513.92pt>
+File: 12.2-Hz-opposite-reference.png Graphic file (type png)
+<use 12.2-Hz-opposite-reference.png>
+Package pdftex.def Info: 12.2-Hz-opposite-reference.png  used on input line 184
+.
+(pdftex.def)             Requested size: 191.51505pt x 153.21265pt.
+ [1
 
-{C:/Users/AllanStruthers/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] (Th
-ree-Story Building Worksheet.aux)
+{C:/Users/AllanStruthers/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./4
+.3-Hz-reference.png (PNG copy)> <./12.2-Hz-opposite-reference.png (PNG copy)>] 
+(Three-Story Building Worksheet.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-08-10>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 14480 strings out of 467440
- 298794 string characters out of 5403196
- 704222 words of memory out of 5000000
- 43558 multiletter control sequences out of 15000+600000
+ 14491 strings out of 467440
+ 299259 string characters out of 5403196
+ 702528 words of memory out of 5000000
+ 43569 multiletter control sequences out of 15000+600000
  635924 words of font info for 72 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 102i,10n,107p,453b,785s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 102i,10n,107p,453b,757s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
 fonts/cm/cmbx10.pfb><C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/font
 s/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/AllanStruthers/AppData/Local/Pr
@@ -630,10 +643,11 @@ s/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Us
 ers/AllanStruthers/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
 /cmr7.pfb><C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/fonts/type1/pu
 blic/amsfonts/cm/cmr8.pfb><C:/Users/AllanStruthers/AppData/Local/Programs/MiKTe
-X/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on "Three-Story Building Worksheet.pdf" (1 page, 83012 bytes).
+X/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/AllanStruthers/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+Output written on "Three-Story Building Worksheet.pdf" (1 page, 464217 bytes).
 PDF statistics:
- 44 PDF objects out of 1000 (max. 8388607)
+ 51 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 13 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 23 words of extra memory for PDF output out of 10000 (max. 10000000)
 
