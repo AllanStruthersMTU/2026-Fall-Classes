@@ -1,0 +1,50 @@
+\documentclass[12pt,letterpaper]{article}
+\input{WorksheetHeader.tex}
+\newcommand{\KeyBox}[2]{\boxed{\rule[-0.15in]{0pt}{0.45in}\makebox[#1][c]{$\displaystyle #2$}}}
+
+\begin{document}
+\renewcommand{\labelenumi}{\thepage.\arabic{enumi}}
+\WorksheetHeading{Monday 3rd Order IVP Key}
+For $y'''-3y''+2y'=4e^{3t} \qquad y(0)=4,\quad y'(0)=-2,\quad y''(0)=7$
+
+\begin{enumerate}
+\item The characteristic polynomial is $\KeyBox{1.8in}{r(r-1)(r-2)}$.
+\par $y_c(t)=\KeyBox{4.4in}{c_1+c_2e^t+c_3e^{2t}}$
+\item Write a trial form for $y_p$, then compute $y_p$.
+\par Trial form $\KeyBox{4.4in}{Ae^{3t}}$
+\par $y_p(t)=\KeyBox{4.4in}{\frac23 e^{3t}}$
+\vfill
+\item The matrix you would row reduce to satisfy the initial condition is
+\[
+ M_{\mathrm{IC}}=
+ \left[\begin{array}{ccc|c}
+ 1&1&1&10/3\\
+ 0&1&2&-4\\
+ 0&1&4&1
+ \end{array}\right]
+\]
+\end{enumerate}
+\vfill
+
+\newpage
+For $y'''+y''+4y'+4y=6\cos(3t) \qquad y(0)=-5,\quad y'(0)=7,\quad y''(0)=4$
+
+\begin{enumerate}
+\item The characteristic polynomial is $\KeyBox{1.8in}{(r+1)(r^2+4)}$.
+\par $y_c(t)=\KeyBox{4.4in}{c_1e^{-t}+c_2\cos(2t)+c_3\sin(2t)}$
+\item Write a trial form for $y_p$, then compute $y_p$.
+\par Trial form $\KeyBox{4.4in}{A\cos(3t)+B\sin(3t)}$
+\par $y_p(t)=\KeyBox{4.4in}{-\frac3{25}\cos(3t)-\frac9{25}\sin(3t)}$
+\vfill
+\item The matrix you would row reduce to satisfy the initial conditions is
+\[
+ M_{\mathrm{IC}}=
+ \left[\begin{array}{ccc|c}
+ 1&1&0&-122/25\\
+ -1&0&2&202/25\\
+ 1&-4&0&73/25
+ \end{array}\right]
+\]
+\end{enumerate}
+\vfill
+\end{document}

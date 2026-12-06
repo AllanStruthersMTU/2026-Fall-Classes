@@ -1,0 +1,49 @@
+\documentclass[12pt,letterpaper]{article}
+\input{WorksheetHeader.tex}
+\newcommand{\KeyBox}[2]{\boxed{\rule[-0.15in]{0pt}{0.45in}\makebox[#1][c]{$\displaystyle #2$}}}
+
+\begin{document}
+\renewcommand{\labelenumi}{\thepage.\arabic{enumi}}
+\WorksheetHeading{Wednesday Undetermined Coefficients Key}
+
+Adjust the preliminary trial if needed and match coefficients to find $y_p$.
+
+\begin{enumerate}
+\item $y''+y=2t$
+  \hfill Roots with multiplicities $\KeyBox{2.65in}{\pm i\ \text{(simple)}}$
+  \par $y_c=\KeyBox{4.75in}{c_1\cos(t)+c_2\sin(t)}$
+  \par \mbox{Prelim $y_p$ $\KeyBox{1.9in}{At+B}$\quad $y_p$ form $\KeyBox{1.9in}{At+B}$}
+  \par\vspace{4pt plus 0.25fill}
+  \par $y_p=\KeyBox{4.75in}{2t}$%
+
+\vfill
+\item $y''-y=(4t+2)e^t$
+  \hfill Roots with multiplicities $\KeyBox{2.65in}{-1,1\ \text{(simple)}}$
+  \par $y_c=\KeyBox{4.75in}{c_1e^{-t}+c_2e^t}$
+  \par \mbox{Prelim $y_p$ $\KeyBox{1.9in}{(At+B)e^t}$\quad $y_p$ form $\KeyBox{1.9in}{t(At+B)e^t}$}
+  \par\vspace{4pt plus 0.25fill}
+  \par $y_p=\KeyBox{4.75in}{t^2e^t}$%
+\end{enumerate}
+\vfill
+
+\newpage
+Adjust the preliminary trial if needed and match coefficients to find $y_p$.
+
+\begin{enumerate}
+\item $y''+4y=4\cos(2t)$
+  \hfill Roots with multiplicities $\KeyBox{2.65in}{\pm2i\ \text{(simple)}}$
+  \par $y_c=\KeyBox{4.75in}{c_1\cos(2t)+c_2\sin(2t)}$
+  \par \mbox{Prelim $y_p$ $\KeyBox{1.9in}{A\cos(2t)+B\sin(2t)}$\quad $y_p$ form $\KeyBox{1.9in}{t(A\cos(2t)+B\sin(2t))}$}
+  \par\vspace{4pt plus 0.25fill}
+  \par $y_p=\KeyBox{4.75in}{t\sin(2t)}$%
+
+\vfill
+\item $y''-4y'+4y=6e^{2t}$
+  \hfill Roots with multiplicities $\KeyBox{2.65in}{2\ \text{(double)}}$
+  \par $y_c=\KeyBox{4.75in}{(c_1+c_2t)e^{2t}}$
+  \par \mbox{Prelim $y_p$ $\KeyBox{1.9in}{Ae^{2t}}$\quad $y_p$ form $\KeyBox{1.9in}{At^2e^{2t}}$}
+  \par\vspace{4pt plus 0.25fill}
+  \par $y_p=\KeyBox{4.75in}{3t^2e^{2t}}$%
+\end{enumerate}
+\vfill
+\end{document}
