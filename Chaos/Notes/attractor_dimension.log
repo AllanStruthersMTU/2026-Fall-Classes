@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.10)  5 DEC 2026 12:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.10)  7 DEC 2026 12:59
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1180,46 +1180,21 @@ thkerncmss.
 
 ] [11
 
-]
-LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <10.95> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 215.
-
-LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <8> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 215.
-
-LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <6> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 215.
-
-LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <5> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 215.
-
- [12
+] [12
 
 ] [13
 
 ] [14
 
-] [15
-
 ]
-LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <10> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 1682
-.
-LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <7> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 1682
-.
-LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <9> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 1682
-.
- [16
+Overfull \vbox (16.65599pt too high) detected at line 293
+ []
+
+[15
+
+] [16
 
 ] [17
-
-] [18
-
-] [19
-
-] [20
 
 ]
 \tf@nav=\write6
@@ -1231,8 +1206,7 @@ LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <9> not available
 \tf@snm=\write8
 \openout8 = `attractor_dimension.snm'.
 
-
-(attractor_dimension.aux)
+ (attractor_dimension.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-08-10>
@@ -1245,13 +1219,13 @@ Package rerunfilecheck Info: File `attractor_dimension.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 26982 strings out of 467440
- 541561 string characters out of 5403196
- 3048037 words of memory out of 5000000
- 55715 multiletter control sequences out of 15000+600000
- 659524 words of font info for 138 fonts, out of 8000000 for 9000
+ 25938 strings out of 467440
+ 520265 string characters out of 5403196
+ 953455 words of memory out of 5000000
+ 54690 multiletter control sequences out of 15000+600000
+ 648723 words of font info for 105 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 128i,16n,123p,410b,967s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 128i,16n,123p,410b,706s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
 fonts/cm/cmex10.pfb><C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/font
 s/type1/public/amsfonts/cmextra/cmex8.pfb><C:/Users/AllanStruthers/AppData/Loca
@@ -1259,26 +1233,23 @@ l/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/AllanStru
 thers/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><
 C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfon
 ts/cm/cmmi8.pfb><C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/fonts/ty
-pe1/public/amsfonts/cm/cmmi9.pfb><C:/Users/AllanStruthers/AppData/Local/Program
-s/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/AllanStruthers/AppDa
-ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmss10.pfb><C:/Users/Al
-lanStruthers/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmss1
-2.pfb><C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/amsfonts/cm/cmss8.pfb><C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/f
-onts/type1/public/amsfonts/cm/cmss9.pfb><C:/Users/AllanStruthers/AppData/Local/
-Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><C:/Users/AllanStru
-thers/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi10.pfb>
-<C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
-nts/cm/cmssi12.pfb><C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/fonts
-/type1/public/amsfonts/cm/cmssi8.pfb><C:/Users/AllanStruthers/AppData/Local/Pro
-grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/AllanStruthers
-/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Use
-rs/AllanStruthers/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
-cmsy8.pfb><C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/fonts/type1/pu
-blic/amsfonts/symbols/msbm10.pfb>
-Output written on attractor_dimension.pdf (20 pages, 370069 bytes).
+pe1/public/amsfonts/cm/cmr8.pfb><C:/Users/AllanStruthers/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/amsfonts/cm/cmss10.pfb><C:/Users/AllanStruthers/AppD
+ata/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmss12.pfb><C:/Users/A
+llanStruthers/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmss
+8.pfb><C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/fonts/type1/public
+/amsfonts/cm/cmssbx10.pfb><C:/Users/AllanStruthers/AppData/Local/Programs/MiKTe
+X/fonts/type1/public/amsfonts/cm/cmssi10.pfb><C:/Users/AllanStruthers/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi12.pfb><C:/Users/Allan
+Struthers/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi8.p
+fb><C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
+sfonts/cm/cmsy10.pfb><C:/Users/AllanStruthers/AppData/Local/Programs/MiKTeX/fon
+ts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/AllanStruthers/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/AllanStruthers
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on attractor_dimension.pdf (17 pages, 227687 bytes).
 PDF statistics:
- 234 PDF objects out of 1000 (max. 8388607)
- 41 named destinations out of 1000 (max. 500000)
+ 200 PDF objects out of 1000 (max. 8388607)
+ 35 named destinations out of 1000 (max. 500000)
  49 words of extra memory for PDF output out of 10000 (max. 10000000)
 

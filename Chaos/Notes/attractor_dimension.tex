@@ -152,7 +152,7 @@ The boundary has the same Hausdorff dimension.
 \end{frame}
 
 \begin{frame}{Three notions of dimension}
-For a map $z_{n+1}=F(z_n)$ on $\mathbb R^d$, suppose a bounded invariant
+For a map $z_{n+1}=f(z_n)$ on $\mathbb R^d$, suppose a bounded invariant
 set $A$ attracts the initial conditions under study.
 \medskip
 
@@ -171,16 +171,125 @@ A finite attracting cycle has box and correlation dimensions zero.
 For a smooth closed attracting curve with a smooth positive sampling density, both equal one.
 \end{frame}
 
+\begin{frame}{Correlation dimension}
+Let $\mu$ be the probability measure sampled on the attractor, and
+draw $X$ and $Y$ independently from $\mu$. The correlation integral is
+\[
+C(r)=\Pr(\|X-Y\|\le r)
+    =\int \mu(B(x,r))\,d\mu(x),
+\]
+where $B(x,r)$ is the closed ball of radius $r$ centered at $x$.
+
+\medskip
+The \emph{correlation dimension} is the small-scale exponent
+\[
+D_2(\mu)=\lim_{r\downarrow0}\frac{\log C(r)}{\log r},
+\]
+when the limit exists. If $C(r)$ scales like $r^d$, halving $r$
+reduces the close-pair probability by a factor of about $2^d$.
+\end{frame}
+
+\begin{frame}{Estimating $C(r)$ from an orbit}
+\begin{enumerate}
+\item Iterate $z_{n+1}=f(z_n)$ from a point in the basin. Discard the
+      transient and label the next $N$ states $z_0,\ldots,z_{N-1}$.
+\item Choose a radius $r$ and a distance norm. For each pair $i<j$
+      with $j-i>w$, check whether $\|z_i-z_j\|\le r$.
+\item Divide the number of pairs within distance $r$ by the total
+      number of eligible pairs. Repeat for several radii.
+\end{enumerate}
+
+\medskip
+For example, if $240$ of $10{,}000$ eligible pairs are within distance $r$,
+\[
+C_{N,w}(r)=\frac{240}{10{,}000}=0.024.
+\]
+
+\medskip
+The time window $w$ skips nearby iterates, which can be strongly
+dependent. Check whether the estimated curve is stable as $w$
+and the orbit length increase.
+\end{frame}
+
+\begin{frame}{Lyapunov exponents for $f\colon\mathbb{R}^d\to\mathbb{R}^d$}
+Along an orbit $z_{n+1}=f(z_n)$, an infinitesimal perturbation evolves
+by $v_{n+1}=Df(z_n)v_n$. After $n$ steps, $v_n=M_nv_0$, where $M_n$ is the $d\times d$ matrix
+\[
+M_n=Df(z_{n-1})\cdots Df(z_0).
+\]
+
+Let $\sigma_1(M_n)\ge\cdots\ge\sigma_d(M_n)$ be the singular values
+of $M_n$. The Lyapunov exponents along the orbit are
+\[
+\lambda_k=\lim_{n\to\infty}\frac{1}{n}\log\sigma_k(M_n),
+\qquad k=1,\ldots,d,
+\]
+when the limits exist, with $\log 0=-\infty$.
+
+A positive exponent indicates exponential stretching. A negative
+exponent indicates exponential contraction. These rates are per iterate.
+\end{frame}
+
+\begin{frame}{Kaplan--Yorke dimension}
+With LE $\lambda_1\ge\cdots\ge\lambda_d$
+let 
+$S_k=\lambda_1+\cdots+\lambda_k$
+and find the largest $j$ with $S_j\ge 0$
+then
+\[
+D_{\rm ky}=
+\begin{cases}
+0, & j=0,\\[2pt]
+j+\dfrac{S_j}{|\lambda_{j+1}|}, & 0<j<d,\\[6pt]
+d, & j=d.
+\end{cases}
+\]
+The fraction for $0<j<d$
+bring the cumulative sum to zero.
+\vfill
+\textbf{Example.} Let $(\lambda_1,\lambda_2,\lambda_3)=(0.4,0.1,-0.8)$ then  
+$S_1=0.4$, $S_2=0.5$, and $S_3=-0.3$.
+The last nonnegative sum is $S_2$, so $j=2$ and
+\[
+D_{\rm ky}=2+\frac{S_2}{|\lambda_3|}
+          =2+\frac{0.5}{0.8}=2.625.
+\]
+\end{frame}
+
 \begin{frame}{Sampling the attractor}
 \begin{enumerate}
-\item Start in the target basin. Discard burn-in.
-\item Keep $N$ consecutive states. Check for transients using later segments.
+\item Start in the target basin. Discard the burn-in iterates to
+      give the orbit time to approach the attractor.
+\item Keep $N$ consecutive states. Compare with later segments to check
+      for lingering effects of the starting point.
 \item Try longer runs and other starts. Separate distinct attractors.
 \item Fix coordinate scaling and distance metric.
 \end{enumerate}
 \begin{block}{What a trajectory samples}
-A typical orbit samples its ergodic measure. Short records can miss rare visits.
+If the invariant measure $\mu$ is \emph{ergodic}, then for $\mu$-almost
+every starting point, the long-run fraction of iterates in a region
+$B$ equals $\mu(B)$. Short records can miss rare visits.
 \end{block}
+\end{frame}
+
+\begin{frame}{Estimating Kaplan--Yorke dimension}
+\begin{enumerate}
+\item Start in the basin with $Q_0=I_d$. Advance the orbit and tangent
+      basis together during burn-in so the orbit and tangent basis can
+      settle. Start accumulating log stretches after burn-in.
+\item At each of the next $N$ iterates, take the QR factorization
+      $Df(z_n)Q_n=Q_{n+1}R_n$. Carry $Q_{n+1}$ into the next step
+      and record the log of each absolute diagonal entry of $R_n$.
+\item Average each diagonal's log stretches and sort the resulting
+      estimates from largest to smallest.
+\[
+\widehat{\lambda}_k=\frac{1}{N}\sum_{n=0}^{N-1}\log |(R_n)_{kk}|
+\qquad\text{before sorting, with time reset after burn-in.}
+\]
+\item Form the partial sums of the sorted estimates. Take the largest
+      $j$ with a nonnegative sum and apply the Kaplan--Yorke formula.
+      Increase $N$ and check whether $j$ and the dimension stabilize.
+\end{enumerate}
 \end{frame}
 
 \begin{frame}{Box counting}
@@ -198,21 +307,24 @@ D_{\rm box}(A)=\lim_{\epsilon\downarrow0}
 Fine grids give one box per distinct point and slope zero.
 \end{frame}
 
-\begin{frame}{Correlation dimension}
+\begin{frame}{Estimating correlation dimension}
 For independent draws $X,Y\sim\mu$, let $C(r)=\Pr(\|X-Y\|\le r)$.
-Estimate $D_2$ from the slope of $\log C_{N,W}(r)$ versus $\log r$.
+Estimate $D_2$ from the slope of $\log C_{N,{\color{red}w}}(r)$ versus $\log r$.
 \[
-C_{N,W}(r)=
-\frac{\displaystyle\sum_{\substack{0\le i<j<N\\j-i>W}}
-\mathbf{1}\{\|z_i-z_j\|\le r\}}
-{(N-W)(N-W-1)/2}.
+C_{N,{\color{red}w}}(r)=
+\frac{\displaystyle\sum_{(0\le i<j<N)\,\land\,(j-i>{\color{red}w})}
+\bigl[\|z_i-z_j\|\le r\bigr]}
+{(N-{\color{red}w})(N-{\color{red}w}-1)/2}.
 \]
+The bracketed test contributes $1$ when true and $0$ when false.
 \begin{itemize}
-\item The \emph{Theiler window} $W$ excludes pairs close in time.
-\item Check sensitivity to $W$.
+\item The \emph{Theiler window} ${\color{red}w}$ excludes pairs close in time.
+\item Check sensitivity to ${\color{red}w}$.
 \item Bin $O(N^2)$ pair distances and accumulate counts by radius.
 \end{itemize}
 \end{frame}
+
+\end{document}
 
 \begin{frame}{Finding a scaling range}
 Between successive scales $s_k$, inspect
@@ -220,7 +332,7 @@ Between successive scales $s_k$, inspect
 \alpha_k=\frac{\log S(s_{k+1})-\log S(s_k)}
                     {\log s_{k+1}-\log s_k}.
 \]
-Use $(S,s)=(B_N,1/\epsilon)$ or $(C_{N,W},r)$.
+Use $(S,s)=(B_N,1/\epsilon)$ or $(C_{N,w},r)$.
 \begin{itemize}
 \item Coarse scales can saturate.
 \item Fine scales can be sparse or noise dominated.
@@ -236,36 +348,22 @@ y_n=(s_n,s_{n-\tau},\ldots,s_{n-(m-1)\tau}).
 \]
 \begin{itemize}
 \item Vary $\tau$ and increase $m$.
-\item Seek a common scaling range and stable slope across $m$ and $W$.
-\item Embedding requires assumptions on $F$ and $h$. A plateau is empirical evidence.
+\item Seek a common scaling range and stable slope across $m$ and $w$.
+\item Embedding requires assumptions on $f$ and $h$. A plateau is empirical evidence.
 \end{itemize}
-\end{frame}
-
-\begin{frame}{Kaplan--Yorke dimension}
-Iterate QR from an orthonormal $Q_0$: $DF(z_n)Q_n=Q_{n+1}R_n$. Average after burn-in.
-\[
-\lambda_k\approx \frac{1}{N}\sum_{n=0}^{N-1}\log |(R_n)_{kk}|,
-\qquad\text{with indices reset after burn-in.}
-\]
-Sort $\lambda_1\ge\cdots\ge\lambda_d$. Take the largest $j$ with nonnegative partial sum, including the empty sum.
-\[
-D_{\rm KY}=j+\frac{\lambda_1+\cdots+\lambda_j}{|\lambda_{j+1}|}
-\qquad (0<j<d).
-\]
-Use $D_{\rm KY}=0$ if $j=0$ and $D_{\rm KY}=d$ if $j=d$.
-Agreement with other dimensions is system dependent.
 \end{frame}
 
 \begin{frame}{Worked example using the H\'enon map}
 \begin{columns}[c,onlytextwidth]
 \column{.48\textwidth}
 \[
-F(x,y)=(1-1.4x^2+y,\;0.3x).
+f(x,y)=(1-1.4x^2+y,\;0.3x).
 \]
-Start $(0.1,0.1)$. Burn-in $2{,}000$. Keep $10{,}000$ points.
+Start $(0.1,0.1)$. Discard $2{,}000$ burn-in iterates to reduce
+the influence of the initial transient. Keep the next $10{,}000$ points.
 
 \medskip
-Grid origin $(0,0)$. Maximum norm. Theiler window $W=20$.
+Grid origin $(0,0)$. Maximum norm. Theiler window $w=20$.
 \column{.49\textwidth}
 \centering
 \begin{tikzpicture}[x=1.81cm,y=3.9cm,font=\small]
@@ -1723,8 +1821,8 @@ Kaplan--Yorke & & 1.26 & From the Lyapunov spectrum \\
 Log--log least squares. The smaller sample is the first half.
 
 \medskip
-For H\'enon, $|\det DF|=0.3$, so $\lambda_1+\lambda_2=\log 0.3$.
-Starting with the tangent vector $(1,0)$, renormalize after each multiplication by $DF(x,y)=\bigl(\begin{smallmatrix}-2.8x&1\\0.3&0\end{smallmatrix}\bigr)$. The mean log stretch gives $\lambda_1\simeq 0.419$ per iterate, hence
+For H\'enon, $|\det Df|=0.3$, so $\lambda_1+\lambda_2=\log 0.3$.
+Starting with the tangent vector $(1,0)$, renormalize after each multiplication by $Df(x,y)=\bigl(\begin{smallmatrix}-2.8x&1\\0.3&0\end{smallmatrix}\bigr)$. The mean log stretch gives $\lambda_1\simeq 0.419$ per iterate, hence
 $\lambda_2\simeq -1.623$ and $D_{\rm KY}\simeq 1+0.419/1.623=1.26$.
 \end{frame}
 
@@ -1735,7 +1833,7 @@ $\lambda_2\simeq -1.623$ and $D_{\rm KY}\simeq 1+0.419/1.623=1.26$.
 \item Local slopes and sensitivity to settings, fit ranges, and $N$.
 \end{enumerate}
 \begin{block}{Exercise}
-Vary $W$, shift each grid by half a box, and increase $N$. Which digits persist?
+Vary $w$, shift each grid by half a box, and increase $N$. Which digits persist?
 \end{block}
 \end{frame}
 
@@ -1748,6 +1846,5 @@ Vary $W$, shift each grid by half a box, and increase $N$. Which digits persist?
 \item P. Frederickson, J. L. Kaplan, E. D. Yorke, and J. A. Yorke (1983), The Liapunov dimension of strange attractors, \emph{Journal of Differential Equations} 49, 185--207.
 \end{itemize}
 \end{frame}
-\end{document}
 
 
