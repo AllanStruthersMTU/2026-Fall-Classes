@@ -1,0 +1,322 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\ifdefined\pdfmapfile\pdfmapfile{+cm-super-t1.map}\fi
+\makeatletter
+\def\input@path{{../}}
+\makeatother
+\input{LectureHeader}
+\title{Exam 3 and Final}
+\date{}
+\lecturelabel{Exam 3 and Final}
+\begin{document}
+\begin{frame}{\inserttitle}
+Exam 3 and the final are cumulative.
+\begin{itemize}
+\item Well-mixed tanks and buildings. Set up the model matrices.
+\item First-order linear and separable equations. Use an integrating factor or separate variables.
+\item First-order constant-coefficient linear systems.
+\item Worksheet-style constant-coefficient ODEs.
+\end{itemize}
+This includes $y_c$, $y_p$, and initial conditions.
+\end{frame}
+
+\begin{frame}{First-order constant-coefficient systems}
+\begin{itemize}
+\item Find $\vect{y}_c$ from real or complex eigenpairs. For a double eigenvalue with one independent eigenvector, find the extra vector $\vect{w}$.
+\item Find $\vect{y}_p$ by undetermined coefficients or variation of parameters. Use the fundamental matrix $\Phi(t)$ for variation of parameters.
+\item Set up the augmented matrices for the extra vector, trial coefficients, or initial conditions as asked.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Constant-coefficient ODEs}
+\begin{itemize}
+\item Write the characteristic polynomial. Use distinct real, repeated, or complex roots to find the real $y_c$.
+\item Use undetermined coefficients for $y_p$. Check the trial for overlap with $y_c$ and match coefficients.
+\item Use all the initial conditions to find the constants in $y=y_c+y_p$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Three-story building force balance}
+\small
+\centering
+\resizebox{!}{4.0cm}{\ThreeStoryBuilding{%
+  mass1=4,mass2=3,mass3=2,
+  stiffness1=4,stiffness2=3,stiffness3=2,
+  damping1=2,damping2=1,damping3=1}}\par
+\raggedright
+The force balance for
+ \(\vect{y}=(y_1,y_2,y_3)\) 
+  is \(M\vect{y}''+C\vect{y}'+K\vect{y}=\vect{b}\).
+\[
+  \setlength{\arraycolsep}{3pt}
+  \makebox[\linewidth]{%
+  $\displaystyle K=\begin{pmatrix}
+    k_1+k_2 & -k_2 & 0\\
+    -k_2 & k_2+k_3 & -k_3\\
+    0 & -k_3 & k_3
+  \end{pmatrix}$%
+  \hfill
+  $\displaystyle C=\begin{pmatrix}
+    c_1+c_2 & -c_2 & 0\\
+    -c_2 & c_2+c_3 & -c_3\\
+    0 & -c_3 & c_3
+  \end{pmatrix}$%
+  \hfill
+  $\displaystyle M=\begin{pmatrix}
+    m_1 & 0 & 0\\
+    0 & m_2 & 0\\
+    0 & 0 & m_3
+  \end{pmatrix}$%
+  \hfill
+  $\displaystyle \vect{b}=\begin{pmatrix}k_1y_0(t)+c_1y_0'(t)\\0\\0\end{pmatrix}$}
+\]
+\end{frame}
+
+\begin{frame}{Three-story building first-order system}
+Solve the force balance \(M\vect{y}''+C\vect{y}'+K\vect{y}=\vect{b}\)
+for acceleration.
+\[
+  \vect{y}''=M^{-1}(\vect{b}-K\vect{y}-C\vect{y}')
+\]
+With \(\vect{z}=(\vect{y},\vect{y}')\), the first-order system is
+\[
+  \vect{z}'=A\vect{z}+\vect{f}(t)
+  \qquad
+  A=\begin{pmatrix}0&I\\-M^{-1}K&-M^{-1}C\end{pmatrix}
+  \qquad
+  \vect{f}(t)=\begin{pmatrix}\vect{0}\\M^{-1}\vect{b}\end{pmatrix}
+\]
+\vfill
+\end{frame}
+
+\begin{frame}{Liquid volumes in three well-mixed tanks}
+\centering
+\resizebox{0.88\linewidth}{!}{\ThreeTankDiagram{%
+  capacity1=4,capacity2=6,capacity3=4,
+  volume1=2,volume2=4,volume3=2,
+  concentration1=1,concentration2=0,concentration3=0,
+  inflow=4,inflowconcentration=1,
+  flow12=8,flow21=4,flow23=8,flow32=4,outflow=4,
+  saltRate1=1,saltRate2=4,saltRate3=2,labelSaltRates=1}}\par
+\raggedright
+Tank \(i\) has salt mass \(y_i\) and volume \(v_i\). Flow \(q_{ij}\)
+carries brine at concentration \(y_i/v_i\) from tank \(i\) to tank \(j\).
+For constant flows,
+\[
+  \begin{aligned}
+    v_1(t)&=v_1(0)+(q_{\mathrm{in}}+q_{21}-q_{12})t\\
+    v_2(t)&=v_2(0)+(q_{12}+q_{32}-q_{21}-q_{23})t\\
+    v_3(t)&=v_3(0)+(q_{23}-q_{32}-q_{\mathrm{out}})t
+  \end{aligned}
+\]
+The volume formulas apply until a tank empties or overflows.
+\end{frame}
+
+\begin{frame}{Salt balance in three well-mixed tanks}
+Use \(v_i=v_i(t)\) in the salt balance. The conveyors add salt at rates \(r_i\).
+\[
+  \vect{y}'=A(t)\vect{y}+\vect{f}
+\]
+where
+\[
+  \setlength{\arraycolsep}{4pt}
+  A(t)=\begin{pmatrix}
+    -q_{12}/v_1 & q_{21}/v_2 & 0\\
+    q_{12}/v_1 & -(q_{21}+q_{23})/v_2 & q_{32}/v_3\\
+    0 & q_{23}/v_2 & -(q_{32}+q_{\mathrm{out}})/v_3
+  \end{pmatrix}
+  \qquad
+  \vect{f}=\begin{pmatrix}q_{\mathrm{in}}c_{\mathrm{in}}+r_1\\r_2\\r_3\end{pmatrix}
+\]
+\end{frame}
+\begin{frame}
+\centering
+\begin{tikzpicture}[x=1cm,y=0.85cm]
+  \draw[gray!55,dashed] (-1.2,0)--(-1.2,4.3);
+  \foreach \side in {-1,1}{
+    \draw[thick] (\side,0)--({\side+0.8},4);
+  }
+  \draw[thick,fill=gray!40] (-1.25,-0.16) rectangle (1.25,0);
+  \foreach \wheel in {-0.75,0.75}{
+    \draw[thick] (\wheel,-0.28) circle[radius=0.12];
+  }
+  \draw[thick] (-1.4,-0.4)--(1.4,-0.4);
+  \node[left,mtuGreen] at (-1.25,0) {$y_0(t)$};
+  \foreach \i/\mass/\stiffness/\damping in {1/4/4/2,2/3/3/1,3/2/2/1,4/1/1/1}{
+    \pgfmathsetmacro{\FloorOffset}{0.2*\i}
+    \pgfmathsetmacro{\DamperStartX}{\FloorOffset-0.1}
+    \pgfmathsetmacro{\DamperEndX}{\FloorOffset+0.5}
+    \pgfmathsetmacro{\DamperStartY}{\i-0.95}
+    \pgfmathsetmacro{\DamperEndY}{\i-0.05}
+    \draw[thick,fill=gray!25]
+      ({\FloorOffset-1},{\i-0.05}) rectangle ({\FloorOffset+1},{\i+0.05});
+    \draw[-{Stealth[length=2mm]},mtuGreen]
+      (-1.2,\i)--({\FloorOffset-1},\i)
+      node[pos=0,left] {$y_{\i}(t)$};
+    \ODEBuildingDamper{\DamperStartX}{\DamperStartY}{\DamperEndX}{\DamperEndY}
+    \node[anchor=west] at (2.0,{\i-0.25})
+      {\makebox[6.5cm]{%
+        $m_{\i}=\mass\,\mathrm{kg}$\hfill
+        $k_{\i}=\stiffness\,\mathrm{N/m}$\hfill
+        $c_{\i}=\damping\,\mathrm{N\,s/m}$}};
+  }
+\end{tikzpicture}
+\[
+  \setlength{\arraycolsep}{2.5pt}
+  \makebox[\linewidth]{%
+  $\displaystyle M=\begin{pmatrix}
+    m_1&0&0&0\\
+    0&m_2&0&0\\
+    0&0&m_3&0\\
+    0&0&0&\phantom{0}
+  \end{pmatrix}$%
+  \hfill
+  $\displaystyle K=\begin{pmatrix}
+    k_1+k_2&-k_2&0&0\\
+    -k_2&k_2+k_3&-k_3&0\\
+    0&-k_3&\phantom{0}&\phantom{0}\\
+    0&0&\phantom{0}&\phantom{0}
+  \end{pmatrix}$%
+  \hfill
+  $\displaystyle C=\begin{pmatrix}
+    c_1+c_2&-c_2&0&0\\
+    -c_2&c_2+c_3&-c_3&0\\
+    0&-c_3&\phantom{0}&\phantom{0}\\
+    0&0&\phantom{0}&\phantom{0}
+  \end{pmatrix}$}
+\]
+\end{frame}
+
+\begin{frame}
+\centering
+\begin{tikzpicture}[x=1cm,y=0.85cm]
+  \draw[gray!55,dashed] (-1.2,0)--(-1.2,4.3);
+  \foreach \side in {-1,1}{
+    \draw[thick] (\side,0)--({\side+0.8},4);
+  }
+  \draw[thick,fill=gray!40] (-1.25,-0.16) rectangle (1.25,0);
+  \foreach \wheel in {-0.75,0.75}{
+    \draw[thick] (\wheel,-0.28) circle[radius=0.12];
+  }
+  \draw[thick] (-1.4,-0.4)--(1.4,-0.4);
+  \node[left,mtuGreen] at (-1.25,0) {$y_0(t)$};
+  \foreach \i/\mass/\stiffness/\damping in {1/4/4/2,2/3/3/1,3/2/2/1,4/1/1/1}{
+    \pgfmathsetmacro{\FloorOffset}{0.2*\i}
+    \pgfmathsetmacro{\DamperStartX}{\FloorOffset-0.1}
+    \pgfmathsetmacro{\DamperEndX}{\FloorOffset+0.5}
+    \pgfmathsetmacro{\DamperStartY}{\i-0.95}
+    \pgfmathsetmacro{\DamperEndY}{\i-0.05}
+    \draw[thick,fill=gray!25]
+      ({\FloorOffset-1},{\i-0.05}) rectangle ({\FloorOffset+1},{\i+0.05});
+    \draw[-{Stealth[length=2mm]},mtuGreen]
+      (-1.2,\i)--({\FloorOffset-1},\i)
+      node[pos=0,left] {$y_{\i}(t)$};
+    \ODEBuildingDamper{\DamperStartX}{\DamperStartY}{\DamperEndX}{\DamperEndY}
+    \node[anchor=west] at (2.0,{\i-0.25})
+      {\makebox[6.5cm]{%
+        $m_{\i}=\mass\,\mathrm{kg}$\hfill
+        $k_{\i}=\stiffness\,\mathrm{N/m}$\hfill
+        $c_{\i}=\damping\,\mathrm{N\,s/m}$}};
+  }
+\end{tikzpicture}
+\[
+  \setlength{\arraycolsep}{2.5pt}
+  \makebox[\linewidth]{%
+  $\displaystyle M=\begin{pmatrix}
+    m_1&0&0&0\\
+    0&m_2&0&0\\
+    0&0&m_3&0\\
+    0&0&0&\textcolor{red}{m_4}
+  \end{pmatrix}$%
+  \hfill
+  $\displaystyle K=\begin{pmatrix}
+    k_1+k_2&-k_2&0&0\\
+    -k_2&k_2+k_3&-k_3&0\\
+    0&-k_3&\textcolor{red}{k_3+k_4}&\textcolor{red}{-k_4}\\
+    0&0&\textcolor{red}{-k_4}&\textcolor{red}{k_4}
+  \end{pmatrix}$%
+  \hfill
+  $\displaystyle C=\begin{pmatrix}
+    c_1+c_2&-c_2&0&0\\
+    -c_2&c_2+c_3&-c_3&0\\
+    0&-c_3&\textcolor{red}{c_3+c_4}&\textcolor{red}{-c_4}\\
+    0&0&\textcolor{red}{-c_4}&\textcolor{red}{c_4}
+  \end{pmatrix}$}
+\]
+\end{frame}
+
+\begin{frame}
+\centering
+\resizebox{\linewidth}{!}{%
+  \def\ODElabelsalt{1}%
+  \begin{tikzpicture}[font=\small,
+    pipe/.style={-{Stealth[length=2.5mm,width=1.7mm]},thick,mtuGreen},
+    rate/.style={above,fill=white,inner sep=2pt}]
+    \foreach \i/\position/\capacity/\volume/\concentration/\salt in
+      {1/0/4/2/1/1,2/4.6/6/4/0/4,3/9.2/4/2/0/2,4/13.8/4/2/0/1}{
+      \ODETank{\i}{\position}{\capacity}{\volume}{\concentration}
+      \ODETankSaltSource{\position}{\salt}{\i}
+    }
+    \draw[pipe] (-3.7,1.95)--(tank1wh) node[midway,rate]
+      {$\begin{aligned}q_{\mathrm{in}}&=4\,\mathrm{L/min}\\
+        c_{\mathrm{in}}&=1\,\mathrm{g/L}\end{aligned}$};
+    \foreach \i/\j in {1/2,2/3,3/4}{
+      \draw[pipe] (tank\i eh)--(tank\j wh) node[midway,rate]
+        {$q_{\i\j}=8\,\mathrm{L/min}$};
+      \draw[pipe] (tank\j wl)--(tank\i el) node[midway,rate]
+        {$q_{\j\i}=4\,\mathrm{L/min}$};
+    }
+    \draw[pipe] (tank4el)--(17.5,0.7) node[midway,rate]
+      {$q_{\mathrm{out}}=4\,\mathrm{L/min}$};
+  \end{tikzpicture}}\par
+\vfill
+\[
+  \makebox[\linewidth]{%
+  $\displaystyle A=\begin{pmatrix}
+    -q_{12}/v_1&q_{21}/v_2&0&0\\
+    q_{12}/v_1&-(q_{21}+q_{23})/v_2&q_{32}/v_3&0\\
+    0&q_{23}/v_2&\phantom{0}&\phantom{0}\\
+    0&0&\phantom{0}&\phantom{0}
+  \end{pmatrix}$%
+  \hfill
+  $\displaystyle \vect{f}=\begin{pmatrix}q_{\mathrm{in}}c_{\mathrm{in}}+r_1\\r_2\\r_3\\\phantom{0}\end{pmatrix}$}
+\]
+\end{frame}
+
+\begin{frame}
+\centering
+\resizebox{\linewidth}{!}{%
+  \def\ODElabelsalt{1}%
+  \begin{tikzpicture}[font=\small,
+    pipe/.style={-{Stealth[length=2.5mm,width=1.7mm]},thick,mtuGreen},
+    rate/.style={above,fill=white,inner sep=2pt}]
+    \foreach \i/\position/\capacity/\volume/\concentration/\salt in
+      {1/0/4/2/1/1,2/4.6/6/4/0/4,3/9.2/4/2/0/2,4/13.8/4/2/0/1}{
+      \ODETank{\i}{\position}{\capacity}{\volume}{\concentration}
+      \ODETankSaltSource{\position}{\salt}{\i}
+    }
+    \draw[pipe] (-3.7,1.95)--(tank1wh) node[midway,rate]
+      {$\begin{aligned}q_{\mathrm{in}}&=4\,\mathrm{L/min}\\
+        c_{\mathrm{in}}&=1\,\mathrm{g/L}\end{aligned}$};
+    \foreach \i/\j in {1/2,2/3,3/4}{
+      \draw[pipe] (tank\i eh)--(tank\j wh) node[midway,rate]
+        {$q_{\i\j}=8\,\mathrm{L/min}$};
+      \draw[pipe] (tank\j wl)--(tank\i el) node[midway,rate]
+        {$q_{\j\i}=4\,\mathrm{L/min}$};
+    }
+    \draw[pipe] (tank4el)--(17.5,0.7) node[midway,rate]
+      {$q_{\mathrm{out}}=4\,\mathrm{L/min}$};
+  \end{tikzpicture}}\par
+\vfill
+\[
+  \makebox[\linewidth]{%
+  $\displaystyle A=\begin{pmatrix}
+    -q_{12}/v_1&q_{21}/v_2&0&0\\
+    q_{12}/v_1&-(q_{21}+q_{23})/v_2&q_{32}/v_3&0\\
+    0&q_{23}/v_2&\textcolor{red}{-(q_{32}+q_{34})/v_3}&\textcolor{red}{q_{43}/v_4}\\
+    0&0&\textcolor{red}{q_{34}/v_3}&\textcolor{red}{-(q_{43}+q_{\mathrm{out}})/v_4}
+  \end{pmatrix}$%
+  \hfill
+  $\displaystyle \vect{f}=\begin{pmatrix}q_{\mathrm{in}}c_{\mathrm{in}}+r_1\\r_2\\r_3\\\textcolor{red}{r_4}\end{pmatrix}$}
+\]
+\end{frame}
+\end{document}

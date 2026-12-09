@@ -1,0 +1,111 @@
+\documentclass[11pt,letterpaper]{article}
+\input{../WorksheetHeader.tex}
+\RemoveFromHook{shipout/foreground}[top-level]
+\geometry{top=0.5in}
+\input{../Figures/BuildingDiagram.tex}
+\input{../Figures/TankDiagram.tex}
+
+\newcommand{\BuildingFigure}[1]{%
+  \begin{center}
+    \resizebox{0.62\linewidth}{!}{\ThreeStoryBuilding{#1}}
+  \end{center}
+}
+
+\begin{document}
+\textbf{Buildings:}
+Floor displacements $\vect{y}=(y_1,y_2,y_3)$ are measured from rest.
+
+\BuildingFigure{%
+  mass1=4,mass2=3,mass3=2,
+  stiffness1=4,stiffness2=3,stiffness3=2,
+  damping1=2,damping2=1,damping3=1}
+
+Force balance is $M\vect{y}''+C\vect{y}'+K\vect{y}=\vect{b}$,
+where stiffness matrix $K$, damping matrix $C$, and mass matrix $M$ are
+\[
+  \makebox[\linewidth]{%
+  $\displaystyle K=\begin{pmatrix}
+    k_1+k_2 & -k_2 & 0\\
+    -k_2 & k_2+k_3 & -k_3\\
+    0 & -k_3 & k_3
+  \end{pmatrix}$%
+  \hfill
+  $\displaystyle C=\begin{pmatrix}
+    c_1+c_2 & -c_2 & 0\\
+    -c_2 & c_2+c_3 & -c_3\\
+    0 & -c_3 & c_3
+  \end{pmatrix}$%
+  \hfill
+  $\displaystyle M=\begin{pmatrix}
+    m_1 & 0 & 0\\
+    0 & m_2 & 0\\
+    0 & 0 & m_3
+  \end{pmatrix}$%
+  \hfill
+  $\displaystyle \vect{b}=\begin{pmatrix}
+    k_1 y_0(t)+c_1 y_0'(t)\\
+    0\\
+    0
+  \end{pmatrix}$}
+\]
+
+With $\vect{z}=(\vect{y},\vect{y}')$
+since 
+$\vect{y}''=M^{-1}(\vect{b}-K\vect{y}-C\vect{y}')$.
+\[
+  \vect{z}'=A\vect{z}+\vect{f}(t)
+  \quad
+  \mbox{where}
+  \quad
+  A=\begin{pmatrix}
+    0 & I\\
+    -M^{-1}K & -M^{-1}C
+  \end{pmatrix}
+   \quad
+  \mbox{and}
+  \quad
+  \vect{f}(t)=\begin{pmatrix}
+    \vect{0}\\
+    M^{-1}\vect{b}
+  \end{pmatrix}
+\]
+\textbf{Well-mixed tanks}
+Tank $i$ contains mass $y_i$ of salt
+and has volume $v_i$. Flow $q_{ij}$ goes from tank $i$ to tank $j$ carrying salt
+at concentration $y_i/v_i$. Brine 
+enters the system at flow rate
+$q_{\mathrm{in}}$ and concentration $c_{\mathrm{in}}$.
+Brine leaves the system at flow rate $q_{\mathrm{out}}$. Conveyors add salt to
+tank $i$ at rate $r_i$. For constant flows,
+\[
+  \begin{aligned}
+    v_1(t)&=v_1(0)+(q_{\mathrm{in}}+q_{21}-q_{12})t\\
+    v_2(t)&=v_2(0)+(q_{12}+q_{32}-q_{21}-q_{23})t\\
+    v_3(t)&=v_3(0)+(q_{23}-q_{32}-q_{\mathrm{out}})t
+  \end{aligned}
+\]
+The model applies while no tank empties or
+overflows.
+
+\begin{center}
+  \resizebox{0.9\linewidth}{!}{\ThreeTankDiagram{%
+    capacity1=4,capacity2=6,capacity3=4,
+    volume1=2,volume2=4,volume3=2,
+    concentration1=1,concentration2=0,concentration3=0,
+    inflow=4,inflowconcentration=1,
+    flow12=8,flow21=4,flow23=8,flow32=4,outflow=4,
+    saltRate1=1,saltRate2=4,saltRate3=2,labelSaltRates=1}}
+\end{center}
+\[
+  \vect{y}'=A(t)\vect{y}+\vect{f}
+  \qquad
+  A(t)=\begin{pmatrix}
+    -q_{12}/v_1 & q_{21}/v_2 & 0\\
+    q_{12}/v_1 & -(q_{21}+q_{23})/v_2 & q_{32}/v_3\\
+    0 & q_{23}/v_2 & -(q_{32}+q_{\mathrm{out}})/v_3
+  \end{pmatrix}
+  \qquad
+  \vect{f}=\begin{pmatrix}q_{\mathrm{in}}c_{\mathrm{in}}+r_1\\r_2\\r_3\end{pmatrix}
+\]
+
+\end{document}
