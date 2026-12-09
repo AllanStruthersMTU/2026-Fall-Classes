@@ -1,0 +1,20 @@
+MA3521 Three-Story Building Worksheet Key
+
+1a. Let T have rows (2, -1, 0), (-1, 2, -1), and (0, -1, 1).
+    Then M = mI, C = cT, K = kT, and b(t) = (k y0(t) + c y0'(t), 0, 0).
+
+1b. The top blocks of A are 0 and I. The bottom blocks are
+    -(k/m)T and -(c/m)T. Here 0 and I are the 3 by 3 zero and
+    identity matrices. These results are also shown on the worksheet.
+
+1c. Approximate signed distances in mm at the worksheet's original size:
+
+    Floor        Frame 401 (4.3 Hz)    Frame 2245 (12.2 Hz)
+    1 (bottom)          -1.3                  +0.7
+    2 (middle)          -2.1                  +0.3
+    3 (top)             -2.5                  -0.5
+
+    Measure horizontally from the red line to the left end of each
+    floor slab. Right is positive. The edges are slightly blurred, so
+    readings may differ by a few tenths of a millimeter. Print or
+    display scaling also changes the distances measured with a ruler.
