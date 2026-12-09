@@ -5,6 +5,7 @@
 \usetikzlibrary{arrows.meta,calc}
 \pgfkeys{/ode building/.is family,/ode building,
   baseoffset/.store in=\ODEbase, basemotion/.store in=\ODEbasemotion,
+  fixedbase/.store in=\ODEfixedbase,
   offset1/.store in=\ODEbone,offset2/.store in=\ODEbtwo,offset3/.store in=\ODEbthree,
   mass1/.store in=\ODEbmone,mass2/.store in=\ODEbmtwo,mass3/.store in=\ODEbmthree,
   stiffness1/.store in=\ODEbkone,stiffness2/.store in=\ODEbktwo,stiffness3/.store in=\ODEbkthree,
@@ -24,7 +25,7 @@
 \newcommand{\ThreeStoryBuilding}[1]{%
   \begingroup
   \pgfkeys{/ode building/.cd,
-    basemotion={\sin(t)},baseoffset=.30,offset1=.65,offset2=1.05,offset3=1.45,
+    fixedbase=0,basemotion={\sin(t)},baseoffset=.30,offset1=.65,offset2=1.05,offset3=1.45,
     mass1=4,mass2=3,mass3=2,
     stiffness1=4,stiffness2=3,stiffness3=2,
     damping1=2,damping2=1,damping3=1,#1}
@@ -36,9 +37,13 @@
     % Displacement arrows extend from the outside datum to the left floor edges.
     % The datum is offset for legibility. Arrows are schematic, not to scale.
     % Shape offsets control the cubic column geometry independently.
-    \draw[ref] (-3.15,-.05)--(-3.15,4.37);
+    \def\ODEdatum{-3.15}
+    \ifnum\ODEfixedbase=1\relax
+      \pgfmathsetmacro{\ODEdatum}{\ODEbase-1.5}
+    \fi
+    \draw[ref] (\ODEdatum,-.05)--(\ODEdatum,4.37);
     \node[anchor=south,font=\small] at (1.5,4.85) {Displacements: $\vect{y}(t)=(y_1(t),y_2(t),y_3(t))$ (m),\quad $t$ in seconds.};
-    \node[gray,anchor=north,font=\small] at (-3.15,-.1) {$0$};
+    \node[gray,anchor=north,font=\small] at (\ODEdatum,-.1) {$0$};
     % Light rest-position outline.
 
     \foreach \i in {1,2,3}{\draw[ref] (-1.2,{1.35*\i})--(1.2,{1.35*\i});}
@@ -47,9 +52,13 @@
       \draw[thick,fill=gray!25] ({\offset-1.2},{1.35*\i-.055}) rectangle ({\offset+1.2},{1.35*\i+.055});
 
 
-      \draw[motion] (-3.15,{1.35*\i})--({\offset-1.2},{1.35*\i});
-      \node[above,mtuGreen] at (-2.6,{1.35*\i}) {$y_{\i}(t)$};
-
+      \ifnum\ODEfixedbase=1\relax
+        \draw[motion] (\ODEdatum,{1.35*\i})--({\offset-1.2},{1.35*\i})
+          node[midway,above] {$y_{\i}(t)$};
+      \else
+        \draw[motion] (\ODEdatum,{1.35*\i})--({\offset-1.2},{1.35*\i});
+        \node[above,mtuGreen] at (-2.6,{1.35*\i}) {$y_{\i}(t)$};
+      \fi
     }
     % Each outside edge is ONE continuous piecewise cubic path. Vertical
     % tangents and matching derivatives at the floor junctions give C1 joins.
@@ -75,12 +84,19 @@
     }
     % Foundation and rollers. The baseoffset uses the same outside strip.
     \draw[thick,fill=gray!40] ({\ODEbase-1.5},-.16) rectangle ({\ODEbase+1.5},0);
-    \foreach \wheel in {-.95,.95}{\draw[thick,fill=white] ({\ODEbase+\wheel},-.31) circle[radius=.15];}
-    \draw[thick] (-1.8,-.47)--(2.4,-.47);
-    \foreach \ground in {-1.7,-1.45,...,2.3}{\draw[gray,thin] (\ground,-.47)--({\ground-.12},-.6);}
+    \ifnum\ODEfixedbase=1\relax
+      % Hatch directly beneath the foundation to show a fixed support.
+      \foreach \ground in {-1.35,-1.10,...,1.40}{
+        \draw[gray,thin] ({\ODEbase+\ground},-.16)--++(-.12,-.13);
+      }
+    \else
+      \foreach \wheel in {-.95,.95}{\draw[thick,fill=white] ({\ODEbase+\wheel},-.31) circle[radius=.15];}
+      \draw[thick] (-1.8,-.47)--(2.4,-.47);
+      \foreach \ground in {-1.7,-1.45,...,2.3}{\draw[gray,thin] (\ground,-.47)--({\ground-.12},-.6);}
 
-    \draw[motion] (-3.15,-.02)--({\ODEbase-1.5},-.02);
-    \node[above,mtuGreen] at (-2.6,-.02) {$y_0(t)$};
-    \node[anchor=west,align=left,font=\small] at (3.35,-.13) {$y_0(t)=\ODEbasemotion\;\mathrm{m}$};
+      \draw[motion] (-3.15,-.02)--({\ODEbase-1.5},-.02);
+      \node[above,mtuGreen] at (-2.6,-.02) {$y_0(t)$};
+      \node[anchor=west,align=left,font=\small] at (3.35,-.13) {$y_0(t)=\ODEbasemotion\;\mathrm{m}$};
+    \fi
   \end{tikzpicture}%
   \endgroup}

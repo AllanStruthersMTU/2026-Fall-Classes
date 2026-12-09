@@ -1,0 +1,569 @@
+\documentclass[11pt,letterpaper]{article}
+\input{WorksheetHeader.tex}
+\input{WorksheetAnswerBox.tex}
+\input{../Figures/TwoTankDiagram.tex}
+\input{../Figures/BuildingDiagram.tex}
+\input{../Figures/TankDiagram.tex}
+
+\newcommand{\ICEntry}{\rule[-10pt]{0pt}{34pt}\makebox[0.8in]{}}
+\newcommand{\PolynomialBox}[2]{%
+  \fbox{\rule[-12pt]{0pt}{32pt}\makebox[#1][l]{$#2$}}}
+\newcommand{\TrialBoxes}{%
+  Preliminary trial form \WorksheetAnswerBox{2in}\hfill
+  Trial form \WorksheetAnswerBox{2in}}
+
+\renewcommand{\theenumi}{\thepage.\arabic{enumi}}
+\renewcommand{\labelenumi}{\theenumi}
+
+\newcommand{\ODETypeBoxes}{%
+  \fbox{\normalsize\begin{tabular}{@{}l@{}}
+    {\large$\square$} Linear\\
+    {\large$\square$} Separable
+  \end{tabular}}}
+
+\definecolor{worksheetKeyBlue}{RGB}{0,70,155}
+\newsavebox{\keyMeasure}
+\newcommand{\KeyInk}[2]{%
+  \begingroup
+  \sbox{\keyMeasure}{\color{worksheetKeyBlue}$\displaystyle #2$}%
+  \raisebox{0pt}[0pt][0pt]{\makebox[#1][c]{%
+    \ifdim\wd\keyMeasure>#1\relax\resizebox{#1}{!}{\usebox{\keyMeasure}}%
+    \else\usebox{\keyMeasure}\fi}}%
+  \endgroup}
+\newcommand{\KeyFill}[3][32.12pt]{%
+  \rlap{\hspace{3.4pt}\raisebox{\dimexpr#1/2-14.5pt\relax}[0pt][0pt]{\KeyInk{#2}{#3}}}%
+  \WorksheetAnswerBox[#1]{#2}}
+\newcommand{\KeyAugTwo}[1]{\left[\begin{array}{@{}rr|r@{}}#1\end{array}\right]}
+\newcommand{\KeyAugThree}[1]{\left[\begin{array}{@{}rrr|r@{}}#1\end{array}\right]}
+\newcommand{\KeyWork}[1]{%
+  \par\nointerlineskip\vbox to 0pt{\vskip 3pt
+    \hbox{\parbox[t]{\linewidth}{\raggedright\small\color{worksheetKeyBlue}#1}}\vss}}
+\newcommand{\KeyMark}{\smash{\rlap{\textcolor{worksheetKeyBlue}{$\checkmark$}}}\square}
+\newcommand{\KeyType}[2]{%
+  \fbox{\normalsize\begin{tabular}{@{}l@{}}
+    {\large$#1$} Linear\\
+    {\large$#2$} Separable
+  \end{tabular}}}
+\begin{document}
+\WorksheetHeading{Week 14 worksheet key}
+
+For $y'''+3y''-4y=-2e^t$
+\quad $y(0)=2,\ y'(0)=0,\ y''(0)=-4$
+
+\begin{enumerate}
+\item The characteristic polynomial is
+\PolynomialBox{2.5in}{r^3+3r^2-4=(r+2)^2(r-1)}.
+
+The form of $y_c$ is \KeyFill{4.5in}{y_c(t)=(c_1+c_2t)e^{-2t}+c_3e^t}
+\par
+\vfill
+\item Adjust for overlap if needed, then match coefficients.
+
+Preliminary trial form \KeyFill{2in}{y_p(t)=ae^t}\hfill Trial form \KeyFill{2in}{y_p(t)=ate^t}
+
+The particular solution $y_p$ is \KeyFill{4.5in}{y_p(t)=-\tfrac29te^t}
+
+\KeyWork{$\left[\begin{array}{r|r}9&-2\end{array}\right]\sim\left[\begin{array}{r|r}1&-2/9\end{array}\right]$}
+\vfill
+\item The matrix you would row reduce to satisfy the initial conditions is
+\[
+  M_{\mathrm{IC}}=\left[\begin{array}{ccc|c}
+    \rlap{\KeyInk{.8in}{1}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{1}}\ICEntry & \rlap{\KeyInk{.8in}{2}}\ICEntry\\
+    \rlap{\KeyInk{.8in}{-2}}\ICEntry & \rlap{\KeyInk{.8in}{1}}\ICEntry & \rlap{\KeyInk{.8in}{1}}\ICEntry & \rlap{\KeyInk{.8in}{2/9}}\ICEntry\\
+    \rlap{\KeyInk{.8in}{4}}\ICEntry & \rlap{\KeyInk{.8in}{-4}}\ICEntry & \rlap{\KeyInk{.8in}{1}}\ICEntry & \rlap{\KeyInk{.8in}{-32/9}}\ICEntry
+  \end{array}\right]
+\]
+\KeyWork{$\KeyAugThree{1&0&1&2\\-2&1&1&2/9\\4&-4&1&-32/9}\sim\KeyAugThree{1&0&0&38/27\\0&1&0&22/9\\0&0&1&16/27}$}
+\vfill
+\end{enumerate}
+
+\newpage
+For $y'''+3y''+3y'+2y=\cos(2t)$
+
+\begin{enumerate}
+\item The characteristic polynomial is
+\PolynomialBox{3in}{r^3+3r^2+3r+2=(r+2)(r^2+r+1)}.
+
+The form of $y_c$ is \KeyFill{4.5in}{y_c(t)=c_1e^{-2t}+e^{-t/2}(c_2\cos(\sqrt3t/2)+c_3\sin(\sqrt3t/2))}
+\par
+\vfill
+\item Adjust for overlap if needed, then match coefficients.
+
+Preliminary trial form \KeyFill{2in}{y_p(t)=a\cos(2t)+b\sin(2t)}\hfill Trial form \KeyFill{2in}{y_p(t)=a\cos(2t)+b\sin(2t)}
+
+The particular solution $y_p$ is \KeyFill{4.5in}{y_p(t)=-\tfrac{5\cos(2t)+\sin(2t)}{52}}
+
+\KeyWork{$\KeyAugTwo{-10&-2&1\\2&-10&0}\sim\KeyAugTwo{1&0&-5/52\\0&1&-1/52}$}
+\vfill
+\item The general solution is \KeyFill{4.5in}{y(t)=y_c(t)-\tfrac{5\cos(2t)+\sin(2t)}{52}}
+\par
+\vfill
+\end{enumerate}
+\newpage
+\begingroup
+\setlength{\parskip}{3pt}
+\setlength{\arraycolsep}{2pt}
+% Blank cells for scanning.
+\newcommand{\TankEntry}{\rule[-0.1in]{0pt}{0.45in}\makebox[0.8in]{}}
+\newcommand{\TankVector}{\begin{pmatrix}\TankEntry\\\TankEntry\end{pmatrix}}
+
+\begin{enumerate}
+\item Tanks are well-mixed, time is in min, 
+volumes $\vect{v}$ in L, and salt 
+$\vect{s}$ in g.
+The IVP $\vect{s}'=A(t)\vect{s}+\vect{b}$ 
+is valid for
+$0<t<\boxed{\rule{0pt}{0.15in}\KeyInk{.9in}{10}}$.
+\par\noindent\makebox[\linewidth][c]{%
+  \resizebox{0.8\linewidth}{!}{\TwoTankDiagram{%
+    capacity1=40,capacity2=30,volume1=20,volume2=12,
+    initialSalt1=20,initialSalt2=24,
+    inflow=3,inflowconcentration=2,flow12=2,flow21=1,outflow=2,saltRate2=2}}}
+
+\par\noindent$
+\vect{v}=\begin{pmatrix}\rlap{\KeyInk{.8in}{20+2t}}\TankEntry\\\rlap{\KeyInk{.8in}{12-t}}\TankEntry\end{pmatrix}
+\quad \vect{s}(0)=\begin{pmatrix}\rlap{\KeyInk{.8in}{20}}\TankEntry\\\rlap{\KeyInk{.8in}{24}}\TankEntry\end{pmatrix}
+\quad \vect{b}=\begin{pmatrix}\rlap{\KeyInk{.8in}{6}}\TankEntry\\\rlap{\KeyInk{.8in}{2}}\TankEntry\end{pmatrix}
+\quad A=\begin{pmatrix}
+  \rlap{\KeyInk{.8in}{-2/(20+2t)}}\TankEntry & \rlap{\KeyInk{.8in}{1/(12-t)}}\TankEntry\\
+  \rlap{\KeyInk{.8in}{2/(20+2t)}}\TankEntry & \rlap{\KeyInk{.8in}{-3/(12-t)}}\TankEntry
+\end{pmatrix}
+$\par
+\KeyWork{Tank 1 gains $2$ L/min and fills at $t=10$. Tank 2 loses $1$ L/min and would empty at $t=12$.}
+\vfill
+\item Fixed base with constant force, 
+displacement $y$ in meters, and time $t$ in seconds.
+$y(0)=1\,\mathrm{m}$, \quad $y'(0)=2\,\mathrm{m/s}$
+\par
+\begingroup\centering
+% Geometry traced from the published Week 13 Thursday force-arrow figure.
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small]
+  \draw[gray!55,dashed] (0,5)--(0,51) (45,46)--(113,46);
+  \foreach \x in {40,47,...,117}
+    \draw[gray] (\x,0)--++(-4,-4);
+  \draw[fill=gray!20,thick] (37,0) rectangle (122,4);
+  \draw[ultra thick] (45,4)
+    .. controls (45,17) and (61,32) .. (61,45);
+  \draw[ultra thick] (113,4)
+    .. controls (113,17) and (129,32) .. (129,45);
+  \draw[fill=gray!13,thick] (61,44) rectangle (129,47);
+  \draw[->,thick,mtuGreen] (0,45)--(60,45) node[midway,above] {$y(t)$};
+  \draw[fill=white] (58,18) rectangle (67,29);
+  \node at (62,24) {$k$};
+  \draw[thick] (85,6)--(96,20) (101,27)--(113,44);
+  \draw[thick,fill=white] (98,19)--(94,22)--(104,34)--(107,32)--cycle;
+  \draw[fill=white] (106,20) rectangle (113,27);
+  \node at (110,24) {$c$};
+  \draw[->,very thick] (129,45)--(207,45)
+    node[midway,above] {$16\,\mathrm{N}$};
+  \node[anchor=north west,draw=mtuGreen,inner sep=2pt] at (138,42)
+    {$\begin{aligned}m&=2\,\mathrm{kg}\\ k&=8\,\mathrm{N/m}\\ c&=4\,\mathrm{N\,s/m}\end{aligned}$};
+\end{tikzpicture}\par
+\endgroup
+
+The ODE is \KeyFill{4.5in}{2y''+4y'+8y=16}
+
+\par\vfill
+\noindent The solution satisfying the initial conditions is\par
+\noindent $y = $\KeyFill{4.5in}{2+e^{-t}(-\cos(\sqrt3t)+\sin(\sqrt3t)/\sqrt3)}
+\par
+\KeyWork{$\KeyAugTwo{1&0&-1\\-1&\sqrt3&2}\sim\KeyAugTwo{1&0&-1\\0&1&1/\sqrt3}$}
+\vfill
+\end{enumerate}
+\endgroup
+\newpage
+\begingroup
+\setlength{\parskip}{3pt}
+\setlength{\arraycolsep}{2pt}
+\newcommand{\UCEntry}{\rule[-0.1in]{0pt}{0.3in}\makebox[0.5in]{}}
+
+\noindent\makebox[\linewidth][s]{%
+For $\vect{y}'=A\vect{y}+\vect{f}$ where
+$
+  A=\begin{pmatrix}1&-2&0\\2&1&0\\0&0&-1\end{pmatrix}
+  \quad \vect{f}(t)=\begin{pmatrix}\sin(2t)\\0\\0\end{pmatrix}.
+$%
+\hfill
+$\text{Evals } 1\pm2i \text{ with }\begin{pmatrix}1\\\mp i\\0\end{pmatrix}
+  \text{ and }
+  -1 \text{ with } \begin{pmatrix}0\\0\\1\end{pmatrix}
+$.}\par
+
+\begin{enumerate}
+\item A real complementary solution and 
+real fundamental matrix $\Phi$ are
+\par\noindent\mbox{%
+\newcommand{\SystemEntry}{\rule[-0.1in]{0pt}{0.4in}\makebox[0.9in]{}}%
+\newsavebox{\FundamentalMatrixBox}%
+\sbox{\FundamentalMatrixBox}{$\begin{pmatrix}%
+  \rlap{\KeyInk{.9in}{e^t\cos(2t)}}\SystemEntry & \rlap{\KeyInk{.9in}{-e^t\sin(2t)}}\SystemEntry & \rlap{\KeyInk{.9in}{0}}\SystemEntry\\
+  \rlap{\KeyInk{.9in}{e^t\sin(2t)}}\SystemEntry & \rlap{\KeyInk{.9in}{e^t\cos(2t)}}\SystemEntry & \rlap{\KeyInk{.9in}{0}}\SystemEntry\\
+  \rlap{\KeyInk{.9in}{0}}\SystemEntry & \rlap{\KeyInk{.9in}{0}}\SystemEntry & \rlap{\KeyInk{.9in}{e^{-t}}}\SystemEntry
+\end{pmatrix}$}%
+% Match the matrix height and depth, accounting for the frame and padding.
+\setlength{\fboxsep}{3pt}%
+\setlength{\fboxrule}{0.4pt}%
+$\vect{y}_c=$%
+  \fbox{\rule[\dimexpr-\dp\FundamentalMatrixBox+\fboxsep+\fboxrule\relax]{0pt}%
+    {\dimexpr\ht\FundamentalMatrixBox+\dp\FundamentalMatrixBox-2\fboxsep-2\fboxrule\relax}%
+    \KeyInk{2.5in}{\Phi(t)\vect c}}%
+  \quad $\Phi=$\usebox{\FundamentalMatrixBox}}\par
+\KeyWork{Use the real and imaginary parts of $e^{(1+2i)t}(1,-i,0)$.}
+\vfill
+\item The trial form of $\vect{y}_p$ and the augmented matrix for its coefficients are
+\par\noindent\makebox[\linewidth][s]{%
+  $\vect{y}_p=$ \KeyFill{1.75in}{\vect a\cos(2t)+\vect b\sin(2t)}\hfill
+  $M_{\mathrm{UC}}=\left[\begin{array}{cccccc|c}
+    \rlap{\KeyInk{.5in}{-1}}\UCEntry & \rlap{\KeyInk{.5in}{2}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{2}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry\\
+    \rlap{\KeyInk{.5in}{-2}}\UCEntry & \rlap{\KeyInk{.5in}{-1}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{2}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry\\
+    \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{1}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{2}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry\\
+    \rlap{\KeyInk{.5in}{-2}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{-1}}\UCEntry & \rlap{\KeyInk{.5in}{2}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{1}}\UCEntry\\
+    \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{-2}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{-2}}\UCEntry & \rlap{\KeyInk{.5in}{-1}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry\\
+    \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{-2}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry & \rlap{\KeyInk{.5in}{1}}\UCEntry & \rlap{\KeyInk{.5in}{0}}\UCEntry
+  \end{array}\right]$}
+\par
+{\small\color{worksheetKeyBlue}
+\[
+\displaystyle \sim\left[\begin{array}{rrrrrr|r}1&0&0&0&0&0&-2/17\\
+  0&1&0&0&0&0&8/17\\
+  0&0&1&0&0&0&0\\
+  0&0&0&1&0&0&-9/17\\
+  0&0&0&0&1&0&2/17\\
+  0&0&0&0&0&1&0
+\end{array}\right]
+\]
+}
+\vfill
+\item 
+The augmented matrix to row reduce for 
+the initial condition $\vect{y}(0)=\begin{pmatrix}1\\0\\1\end{pmatrix}$ is
+\[
+  M_{\mathrm{IC}}=\left[\begin{array}{ccc|c}
+    \rlap{\KeyInk{.8in}{1}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{19/17}}\ICEntry\\
+    \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{1}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{-8/17}}\ICEntry\\
+    \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{1}}\ICEntry & \rlap{\KeyInk{.8in}{1}}\ICEntry
+  \end{array}\right]
+\]
+\par
+
+\vfill
+\end{enumerate}
+\endgroup
+\newpage
+
+\noindent\makebox[\linewidth][s]{%
+\setlength{\arraycolsep}{2pt}For $\vect{y}'=A\vect{y}+\vect{f}$ where
+$
+  A=\begin{pmatrix}0&1\\-4&4\end{pmatrix}
+  \quad \vect{f}(t)=e^t\begin{pmatrix}0\\1\end{pmatrix}.
+$%
+\hfill
+$\text{Evals } 2,2\ \text{with }\begin{pmatrix}1\\2\end{pmatrix}
+$.}\par
+
+\begin{enumerate}
+\newcommand{\MissingVectorBlank}[1]{%
+  \vcenter{\hbox{$\boxed{\rule{0pt}{#1}\makebox[4in]{}}$}}}
+\item The form of $\vect{y}_c$
+(with $\vect{w}$ for the additional vector)
+is
+\[
+  \vect{y}_c(t)=\vcenter{\hbox{\rlap{\hspace{3.4pt}\KeyInk{4in}{e^{2t}(c_1\vect v+c_2(t\vect v+\vect w))}}$\MissingVectorBlank{1.2in}$}}
+\]
+\vfill
+\item The augmented matrix to row reduce for $\vect{w}$ is
+\[
+  M_w=\vcenter{\hbox{\rlap{\hspace{3.4pt}\KeyInk{4in}{\left[\begin{array}{rr|r}-2&1&1\\-4&2&2\end{array}\right]}}$\MissingVectorBlank{1.2in}$}}
+\]
+\KeyWork{$\KeyAugTwo{-2&1&1\\-4&2&2}\sim\KeyAugTwo{1&-1/2&-1/2\\0&0&0}$. Set the free variable $w_2=1$ to get $w_1=0$.}
+\vfill
+\item The trial form of $\vect{y}_p$ and the augmented matrix for its coefficients are
+\par\noindent\makebox[\linewidth][s]{%
+  $\vect{y}_p=$ \KeyFill{3in}{e^t\vect a}\hfill
+  $M_{\mathrm{UC}}=\left[\begin{array}{cc|c}
+    \rlap{\KeyInk{.8in}{1}}\ICEntry & \rlap{\KeyInk{.8in}{-1}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry\\
+    \rlap{\KeyInk{.8in}{4}}\ICEntry & \rlap{\KeyInk{.8in}{-3}}\ICEntry & \rlap{\KeyInk{.8in}{1}}\ICEntry
+  \end{array}\right]$}
+
+\KeyWork{$\KeyAugTwo{1&-1&0\\4&-3&1}\sim\KeyAugTwo{1&0&1\\0&1&1}$}
+\vfill
+\item The augmented matrix to row reduce for the initial condition
+$\vect{y}(0)=\begin{pmatrix}2\\3\end{pmatrix}$ is
+\[
+  M_{\mathrm{IC}}=\vcenter{\hbox{\rlap{\hspace{3.4pt}\KeyInk{4in}{\left[\begin{array}{rr|r}1&0&1\\2&1&2\end{array}\right]}}$\MissingVectorBlank{1.5in}$}}
+\]
+\par
+\KeyWork{$\KeyAugTwo{1&0&1\\2&1&2}\sim\KeyAugTwo{1&0&1\\0&1&0}$}
+\vfill
+\end{enumerate}
+\newpage
+
+\noindent\makebox[\linewidth][s]{%
+\setlength{\arraycolsep}{2pt}For $\vect{y}'=A\vect{y}$ where
+$
+  A=\begin{pmatrix}-1&1&0\\0&-1&0\\0&0&2\end{pmatrix}.
+$%
+\hfill
+$\text{Evals } -1,-1\ \text{with }\begin{pmatrix}1\\0\\0\end{pmatrix}
+  \text{ and } 2 \text{ with } \begin{pmatrix}0\\0\\1\end{pmatrix}
+$.}\par
+
+\begin{enumerate}
+\item The augmented matrix to row reduce for a generalized eigenvector $\vect{w}$ is
+\[
+  M_w=\left[\begin{array}{ccc|c}
+    \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{1}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{1}}\ICEntry\\
+    \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry\\
+    \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{3}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry
+  \end{array}\right]
+  \qquad
+  \vect{w}=\begin{pmatrix}\rlap{\KeyInk{.8in}{0}}\ICEntry\\\rlap{\KeyInk{.8in}{1}}\ICEntry\\\rlap{\KeyInk{.8in}{0}}\ICEntry\end{pmatrix}
+\]
+
+\KeyWork{$\KeyAugThree{0&1&0&1\\0&0&0&0\\0&0&3&0}\sim\KeyAugThree{0&1&0&1\\0&0&1&0\\0&0&0&0}$. Set the free variable $w_1=0$.}
+\vfill
+\item A real fundamental matrix is
+\[
+  \Phi=\begin{pmatrix}
+    \rlap{\KeyInk{.8in}{e^{-t}}}\ICEntry & \rlap{\KeyInk{.8in}{te^{-t}}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry\\
+    \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{e^{-t}}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry\\
+    \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{0}}\ICEntry & \rlap{\KeyInk{.8in}{e^{2t}}}\ICEntry
+  \end{pmatrix}
+\]
+
+The complementary solution is $\vect{y}_c(t)=$ \KeyFill[44pt]{3in}{\Phi(t)\vect c}\par
+\vfill
+\item For $\vect{y}'=A\vect{y}+\vect{f}(t)$, write down the variation of parameters formula.
+\newcommand{\VOPBlank}{\vcenter{\hbox{\fbox{\parbox[c][0.7in][c]{2in}{\hfill}}}}}
+\par $\vect{y}_p(t)=\vcenter{\hbox{\rlap{\hspace{3.4pt}\KeyInk{2in}{\Phi(t)\int_{t_0}^{t}\Phi(s)^{-1}\vect f(s)\,ds}}$\VOPBlank$}}$ \quad where $\vect{u}'(t)=\vcenter{\hbox{\rlap{\hspace{3.4pt}\KeyInk{2in}{\Phi(t)^{-1}\vect f(t)}}$\VOPBlank$}}$.
+\par
+\KeyWork{Differentiate $\vect y_p=\Phi\vect u$ to get $\vect y_p'=\Phi'\vect u+\Phi\vect u'$. Since $\Phi'=A\Phi$, cancel the first term to get $\Phi\vect u'=\vect f$.}
+\vfill
+\end{enumerate}
+\newpage
+
+\begin{enumerate}
+
+\item \KeyType{\KeyMark}{\square}\qquad $ty'-2y=2t^4/(1+t^2)$
+\par
+\noindent Int Factor or Sep Form \KeyFill{3in}{\mu(t)=e^{\int -2/t\,dt}=e^{-2\ln|t|}=t^{-2}\quad(t\ne0)}\par
+\noindent The general solution is \KeyFill{3in}{y(t)=t^2(c+\ln(1+t^2))}\par
+\vfill
+\noindent The sol with $y(1)=2$ is \KeyFill{3in}{y(t)=t^2(2+\ln((1+t^2)/2))}\par
+
+\vfill
+\medskip\hrule\medskip
+\par
+\KeyWork{By the product rule, $(t^{-2}y)'=t^{-2}y'-2t^{-3}y=2t/(1+t^2)$.}
+\vfill
+\item \KeyType{\square}{\KeyMark}\qquad $y'=2t\cos(t^2)y^2$
+\par
+\noindent Int Factor or Sep Form \KeyFill{3in}{\int \frac{dy}{y^2}=\int 2t\cos(t^2)\,dt+c}\par
+\noindent The general solution is \KeyFill{3in}{-\tfrac1y=\sin(t^2)+c\quad\text{or}\quad y=0}\par
+\vfill
+\noindent The sol with $y(0)=1$ is \KeyFill{3in}{-\tfrac1y=\sin(t^2)-1}\par
+\KeyWork{The initial condition gives $c=-1$. The equilibrium solution $y=0$ must be included because separation divides by $y^2$.}
+\vfill
+\end{enumerate}
+\newpage
+
+$y_1=t^2$ solves $t^2y''-2ty'+2y=0$.
+
+\begin{enumerate}
+\item Show cancellation and set $w=u'$ when you 
+substitute $y=uy_1$ into the non-homogeneous
+ODE
+\[t^2y''-2ty'+2y=f(t)\]
+
+\par\noindent $w$ eq. \KeyFill{3.5in}{t^4w'+2t^3w=f(t)}\par
+{\small\color{worksheetKeyBlue}
+For $y=t^2u$, substitute $y$, $y'$, and $y''$ into the ODE.
+\[
+\begin{aligned}
+f(t)
+  &= t^2(2u+4tu'+t^2u'')-2t(2tu+t^2u')+2t^2u \\
+  &= (2-4+2)t^2u+(4-2)t^3u'+t^4u'' \\
+  &= t^4u''+2t^3u' \\
+  &= t^4w'+2t^3w \qquad \text{where } w=u'
+\end{aligned}
+\]
+}
+\vfill
+\item Compute a second 
+solution $y_2$ of $t^2y''-2ty'+2y=0$
+to find \newline
+$y_c(t)=$ \KeyFill{3.25in}{c_1t^2+c_2t}\par
+
+\KeyWork{With $f=0$, $w=ct^{-2}$, giving one choice $y_2=t$.}
+\vfill
+\item The general solution for $t^2y''-2ty'+2y=2t^3$ is
+\newline
+\KeyFill{4.5in}{y(t)=c_1t^2+c_2t+t^3}
+
+\KeyWork{Since $(t^2w)'=2t$, take $w=1$ and $u=t$.}
+\vfill
+\item The solution of $t^2y''-2ty'+2y=2t^3$ 
+with $y(1)=3$ and $y'(1)=6$ is
+\newline
+\KeyFill{4.5in}{y(t)=t^3+t^2+t}
+\par
+\KeyWork{$\KeyAugTwo{1&1&2\\2&1&3}\sim\KeyAugTwo{1&0&1\\0&1&1}$}
+\vfill
+\end{enumerate}
+\newpage
+
+\newcommand{\ModelEntry}{\boxed{\rule{0pt}{1.3ex}\hspace{1.5em}}}
+\begin{enumerate}
+\item The base is fixed and the base-to-first-floor damper has $c_1=0$.
+Complete $C$ and $K$ in $M\vect{y}''+C\vect{y}'+K\vect{y}=\vect{0}$.
+\par\medskip
+\noindent\begin{minipage}[c]{0.49\linewidth}
+  \centering
+  \resizebox{\linewidth}{!}{\ThreeStoryBuilding{
+    basemotion={0},mass1=4,mass2=4,mass3=4,
+    stiffness1=4,stiffness2=4,stiffness3=4,
+    damping1=0,damping2=1,damping3=1}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.49\linewidth}
+  \[
+  \begin{aligned}
+    M&=4I_3\\[3pt]
+    C&=\begin{pmatrix}
+      \boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{1}}&-1&0\\
+      -1&\boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{2}}&\boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{-1}}\\
+      0&-1&1
+    \end{pmatrix}\\[5pt]
+    K&=\begin{pmatrix}
+      8&\boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{-4}}&0\\
+      \boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{-4}}&8&-4\\
+      0&-4&\boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{4}}
+    \end{pmatrix}
+  \end{aligned}
+  \]
+\end{minipage}
+For $\vect{z}=(\vect{y},\vect{y}')$ 
+and 
+$A=$ \KeyFill[24pt]{1.7in}{\begin{pmatrix}0&I_3\\-K/4&-C/4\end{pmatrix}} 
+the ODE is
+$\vect{z}'=A\vect{z}$.
+\newline 
+If $A$ has eigenpairs $\lambda_j^\pm=\alpha_j\pm\beta_j i$ and
+$\vect{v}_j^\pm=\vect{a}_j\pm\vect{b}_j i$ for $j=1,2,3$ the 
+real general solution is \newline
+$\vect{z}(t)=$ \KeyFill{3in}{\sum_j e^{\alpha_jt}(c_j\vect r_j+d_j\vect s_j)}\par
+\KeyWork{Here $\vect r_j=\vect a_j\cos(\beta_jt)-\vect b_j\sin(\beta_jt)$ and $\vect s_j=\vect a_j\sin(\beta_jt)+\vect b_j\cos(\beta_jt)$.}
+\vfill
+\item The flows balance in the tanks,
+$t$ in minutes,
+and $\vect{y}$ is the the mass of salt.
+\newline
+\noindent\resizebox{\linewidth}{!}{\ThreeTankDiagram{
+  capacity1=4,capacity2=6,capacity3=4,
+  volume1=2,volume2=4,volume3=2,
+  concentration1=1,concentration2=0,concentration3=0,
+  inflow=4,inflowconcentration=1,
+  flow12=8,flow21=4,flow23=8,flow32=4,outflow=4,saltRate2=4}}
+\par
+The ODE is  $\vect{y}'=A\vect{y}+
+\vect{f}$ where \[
+  A =\begin{pmatrix}
+    -4&\boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{1}}&0\\
+    4&\boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{-3}}&2\\
+    0&2&\boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{-4}}
+  \end{pmatrix}
+  \qquad
+  \vect{f}=\begin{pmatrix}\boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{4}}\\\boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{4}}\\0\end{pmatrix}
+  \qquad
+  \begin{pmatrix}\lambda_1\\\lambda_2\\\lambda_3\end{pmatrix}
+  \approx \begin{pmatrix}-4\\-0.6\\-6.4\end{pmatrix}
+  \qquad
+  \bigl(\vect{v}_1\ \vect{v}_2\ \vect{v}_3\bigr)
+  \approx\begin{pmatrix}
+    1&1&1\\
+    0&3.4&-2.4\\
+    -2&2&2
+  \end{pmatrix}
+\]
+Solve the ODE. \quad $\vect{y}(t)=$ \KeyFill{2.55in}{\vect y_s+\sum_j c_j e^{\lambda_jt}\vect v_j}
+\par
+\KeyWork{$\KeyAugThree{-4&1&0&-4\\4&-3&2&-4\\0&2&-4&0}\sim\KeyAugThree{1&0&0&3\\0&1&0&8\\0&0&1&4}$\quad $\KeyAugThree{1&1&1&-1\\0&k_+&k_-&-8\\-2&2&2&-4}\sim\KeyAugThree{1&0&0&1/2\\0&1&0&-3/4-29/(4\sqrt{33})\\0&0&1&-3/4+29/(4\sqrt{33})}$\quad $k_\pm=(1\pm\sqrt{33})/2$}
+\vfill
+\end{enumerate}
+\newpage
+
+\begin{enumerate}
+\item \KeyType{\KeyMark}{\square}\qquad $y'+2y=4t$
+\par
+\noindent Int Factor or Sep Form \KeyFill{3in}{\mu(t)=e^{\int 2\,dt}=e^{2t}}\par
+\noindent The general solution is \KeyFill{3in}{y(t)=2t-1+ce^{-2t}}\par
+\vfill
+\noindent The solution with $y(0)=1$ is \KeyFill{3in}{y(t)=2t-1+2e^{-2t}}\par
+
+\vfill
+\item The three-story building has a fixed base. Complete $M$, $C$, and $K$ from the diagram.
+\par\medskip
+\noindent\begin{minipage}[c]{0.52\linewidth}
+  \centering
+  \resizebox{\linewidth}{!}{\ThreeStoryBuilding{
+    fixedbase=1,basemotion={0},baseoffset=0,mass1=1,mass2=1,mass3=1,
+    stiffness1=1,stiffness2=1,stiffness3=1,
+    damping1=2,damping2=2,damping3=2}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\linewidth}
+  \[
+    \begin{aligned}
+    M&=\begin{pmatrix}1&0&0\\0&\boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{1}}&0\\0&0&1\end{pmatrix}\\[3pt]
+    C&=\begin{pmatrix}4&-2&0\\-2&\boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{4}}&-2\\0&-2&2\end{pmatrix}\\[3pt]
+    K&=\begin{pmatrix}
+      2&\boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{-1}}&0\\
+      \boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{-1}}&2&-1\\
+      0&-1&\boxed{\rule{0pt}{1.3ex}\KeyInk{1.5em}{1}}
+    \end{pmatrix}
+    \end{aligned}
+  \]
+\end{minipage}
+\par
+The unforced equation is $M\vect{y}''+C\vect{y}'+K\vect{y}=\vect{0}$. With $\vect{z}=(\vect{y},\vect{y}')$, we have $\vect{z}'=A\vect{z}$
+with
+$A=$ \KeyFill[24pt]{1.7in}{\begin{pmatrix}0&I_3\\-K&-C\end{pmatrix}}.
+Eigenvalues and eigenvectors of $A$
+\[
+  \begin{pmatrix}
+    \lambda_1\\\lambda_2\\\lambda_3\\\lambda_4\\\alpha\pm\beta i
+  \end{pmatrix}
+  \approx
+  \begin{pmatrix}
+    -0.63\\-2.48\\-0.55\\-5.95\\-0.20\pm0.40i
+  \end{pmatrix}
+  \qquad
+  \bigl(\vect{v}_1\ \vect{v}_2\ \vect{v}_3\ \vect{v}_4\ \vect{a}\pm\vect{b}i\bigr)
+  \approx \begin{pmatrix}
+     1&1&1&1&1\\
+     0.45&0.45&-1.25&-1.25&1.80\\
+     -0.80&-0.80&0.55&0.55&2.25\\
+    -0.63&-2.48&-0.55&-5.95&-0.20\pm0.40i\\
+    -0.28&-1.11&0.68&7.42&-0.36\pm0.72i\\
+     0.50&1.99&-0.30&-3.30&-0.45\pm0.90i
+  \end{pmatrix}
+\]
+The real general solution\par
+\noindent\makebox[\linewidth][c]{%
+  $\vect{z}(t)=\vcenter{\hbox{\KeyFill[58pt]{2.95in}{\sum_{j=1}^4 c_j e^{\lambda_jt}\vect{v}_j+e^{\alpha t}\left[\begin{aligned}
+      &c_5\bigl(\vect{a}\cos(\beta t)-\vect{b}\sin(\beta t)\bigr)\\
+      &+c_6\bigl(\vect{a}\sin(\beta t)+\vect{b}\cos(\beta t)\bigr)
+    \end{aligned}\right]}}}
+  \underset{t\to\infty}{\sim}
+  \vcenter{\hbox{\KeyFill[58pt]{2.8in}{%
+    e^{\alpha t}\left[\begin{aligned}
+      &c_5\bigl(\vect{a}\cos(\beta t)-\vect{b}\sin(\beta t)\bigr)\\
+      &+c_6\bigl(\vect{a}\sin(\beta t)+\vect{b}\cos(\beta t)\bigr)
+    \end{aligned}\right]}}}$}\par
+{\small\color{worksheetKeyBlue}
+The oscillatory terms dominate as 
+$t\to\infty$ because 
+$e^{\alpha t}=e^{-0.2 t}$ 
+decays slower than the other exponentials. 
+}
+\vfill
+\end{enumerate}
+\end{document}
